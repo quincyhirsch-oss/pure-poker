@@ -1,73 +1,52 @@
-import { useRef } from 'react'
-import {
-  motion,
-  useMotionValue,
-  useTransform,
-  useMotionTemplate,
-  useAnimationFrame,
-} from 'framer-motion'
+﻿import { useId } from 'react'
+import { motion, useMotionValue, useMotionTemplate, useAnimationFrame } from 'framer-motion'
 
-const GridPattern = ({ offsetX, offsetY }) => (
-  <svg className="w-full h-full">
-    <defs>
-      <motion.pattern
-        id="grid-pattern"
-        width="40"
-        height="40"
-        patternUnits="userSpaceOnUse"
-        x={offsetX}
-        y={offsetY}
-      >
-        <path
-          d="M 40 0 L 0 0 0 40"
-          fill="none"
-          stroke="white"
-          strokeWidth="1"
-        />
-      </motion.pattern>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#grid-pattern)" />
-  </svg>
-)
+// Slowly drifting grid with a brighter teal reveal under the cursor.
+function GridPattern({ id, offsetX, offsetY, stroke }) {
+  return (
+    <svg className="h-full w-full">
+      <defs>
+        <motion.pattern id={id} width="44" height="44" patternUnits="userSpaceOnUse" x={offsetX} y={offsetY}>
+          <path d="M 44 0 L 0 0 0 44" fill="none" stroke={stroke} strokeWidth="1" />
+        </motion.pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${id})`} />
+    </svg>
+  )
+}
 
 export default function InfiniteGrid() {
-  const containerRef = useRef(null)
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-  const gridOffsetX = useMotionValue(0)
-  const gridOffsetY = useMotionValue(0)
-
-  const handleMouseMove = (e) => {
-    const { left, top } = e.currentTarget.getBoundingClientRect()
-    mouseX.set(e.clientX - left)
-    mouseY.set(e.clientY - top)
-  }
+  const uid = useId().replace(/:/g, '')
+  const mouseX = useMotionValue(-999)
+  const mouseY = useMotionValue(-999)
+  const ox = useMotionValue(0)
+  const oy = useMotionValue(0)
 
   useAnimationFrame(() => {
-    gridOffsetX.set((gridOffsetX.get() + 0.4) % 40)
-    gridOffsetY.set((gridOffsetY.get() + 0.4) % 40)
+    ox.set((ox.get() + 0.3) % 44)
+    oy.set((oy.get() + 0.3) % 44)
   })
 
-  const maskImage = useMotionTemplate`radial-gradient(350px circle at ${mouseX}px ${mouseY}px, black, transparent)`
+  const mask = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, black, transparent)`
 
   return (
     <div
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
       className="absolute inset-0 overflow-hidden"
+      onMouseMove={e => {
+        const r = e.currentTarget.getBoundingClientRect()
+        mouseX.set(e.clientX - r.left)
+        mouseY.set(e.clientY - r.top)
+      }}
+      onMouseLeave={() => { mouseX.set(-999); mouseY.set(-999) }}
     >
-      {/* Base dim grid — always visible */}
-      <div className="absolute inset-0 opacity-[0.04]">
-        <GridPattern offsetX={gridOffsetX} offsetY={gridOffsetY} />
+      <div className="absolute inset-0 opacity-[0.07]">
+        <GridPattern id={`g-base-${uid}`} offsetX={ox} offsetY={oy} stroke="#f3f4f6" />
       </div>
-
-      {/* Mouse-reveal grid — brighter under cursor */}
-      <motion.div
-        className="absolute inset-0 opacity-30"
-        style={{ maskImage, WebkitMaskImage: maskImage }}
-      >
-        <GridPattern offsetX={gridOffsetX} offsetY={gridOffsetY} />
+      <motion.div className="absolute inset-0 opacity-60" style={{ maskImage: mask, WebkitMaskImage: mask }}>
+        <GridPattern id={`g-glow-${uid}`} offsetX={ox} offsetY={oy} stroke="#5fd0bb" />
       </motion.div>
+      {/* fade grid into the page at the bottom */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-paper" />
     </div>
   )
 }

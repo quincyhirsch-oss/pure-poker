@@ -1,51 +1,49 @@
-import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import { testimonials } from '../data/curriculum'
 import Reveal from './Reveal'
 
+export function TestimonialCard({ t, children }) {
+  const name = t.name || 'Coaching student'
+  const initials = t.name ? t.name.split(' ').map(n => n[0]).join('') : 'CS'
+  return (
+    <div className="card flex h-full flex-col p-7 md:p-9">
+      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-teal mb-5">{t.stakes}</p>
+      <blockquote className="text-[17px] leading-[1.7] text-ink-2">“{t.quote}”</blockquote>
+      {children}
+      <div className="mt-auto pt-8" />
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6">
+        <div className="flex items-center gap-3">
+          <span className="grad-line flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold text-[#0d0e0f]">
+            {initials}
+          </span>
+          <span className="text-sm font-semibold text-ink">{name}</span>
+        </div>
+        <div className="text-right">
+          <div className="grad-text text-xl font-bold tracking-[-0.02em]">{t.result}</div>
+          <div className="text-xs text-ink-3">{t.resultSub || 'after coaching'}</div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function Testimonials() {
   return (
-    <section className="py-32 relative border-t border-white/[0.04]">
-      <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-blue-700/5 blur-[100px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6">
-        <Reveal className="mb-16">
-          <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-blue-500 mb-4">Results</p>
-          <h2 className="text-5xl md:text-6xl font-black tracking-[-0.03em] leading-[0.92]">
-            The system works.<br />
-            <span className="text-gray-600">Here's the proof.</span>
-          </h2>
+    <section id="results" className="scroll-mt-24 border-t border-rule/60 py-24 md:py-28">
+      <div className="wrap">
+        <Reveal className="mb-12 max-w-2xl">
+          <p className="eyebrow-muted mb-4">Results</p>
+          <h2 className="h-section">The system works.<br /><span className="text-ink-3">Here's the proof.</span></h2>
         </Reveal>
-
-        <div className="max-w-3xl">
-          {testimonials.map((t) => (
-            <Reveal key={t.name} delay={0.1}>
-              <motion.div
-                whileHover={{ borderColor: 'rgba(255,255,255,0.1)' }}
-                className="border border-white/[0.06] p-8 bg-white/[0.008] transition-colors"
-              >
-                <div className="text-3xl text-blue-600/20 font-serif mb-6 leading-none">"</div>
-                <blockquote className="text-gray-200 text-[15px] leading-relaxed mb-8">
-                  {t.quote}
-                </blockquote>
-                <div className="flex items-center justify-between pt-6 border-t border-white/[0.05]">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 bg-blue-600/10 border border-blue-600/15 flex items-center justify-center font-bold text-xs text-blue-400">
-                      {t.name.split(' ').map(n => n[0]).join('')}
-                    </div>
-                    <div>
-                      <div className="font-semibold text-white text-sm">{t.name}</div>
-                      <div className="text-[11px] text-gray-600">{t.stakes}</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-xl font-black text-white">{t.result}</div>
-                    <div className="text-[11px] text-gray-600">after coaching</div>
-                  </div>
-                </div>
-              </motion.div>
-            </Reveal>
+        <div className="grid gap-6 lg:grid-cols-2 items-stretch">
+          {testimonials.map((t, i) => (
+            <Reveal key={t.name || t.quote.slice(0, 20)} delay={i * 0.1} className="h-full"><TestimonialCard t={t} /></Reveal>
           ))}
         </div>
+        <Reveal delay={0.15} className="mt-8">
+          <Link to="/testimonials" className="btn-ghost">See student graphs <ArrowRight size={15} /></Link>
+        </Reveal>
       </div>
     </section>
   )

@@ -5,7 +5,7 @@ import { useTracker, setHoursLog, setStartingGoal, getWeekEndings, weekLabel } f
 const WEEKS = 12
 const CAP = 40
 
-const INPUT = 'w-24 bg-white/[0.04] border border-white/[0.1] text-white px-2 py-1 text-sm font-mono focus:outline-none focus:border-blue-600/50 text-right'
+const INPUT = 'w-24 rounded-lg bg-paper-3 border border-rule text-ink px-2 py-1 text-sm font-mono focus:outline-none focus:border-teal/50 text-right'
 
 export default function HoursTracker() {
   const { hoursGoal } = useTracker()
@@ -46,36 +46,36 @@ export default function HoursTracker() {
     <div className="space-y-6">
       <div className="flex flex-wrap gap-6 items-start justify-between">
         <div>
-          <p className="text-[10px] font-bold tracking-[0.25em] uppercase text-gray-600 mb-1">Weekly Hours Ladder</p>
-          <p className="text-xs text-gray-600">Goal increases by 1 hr each week, capped at {CAP} hrs.</p>
+          <p className="font-mono text-[11px] tracking-[0.12em] uppercase text-ink-3 mb-1">Weekly Hours Ladder</p>
+          <p className="text-xs text-ink-3">Goal increases by 1 hr each week, capped at {CAP} hrs.</p>
         </div>
         <div className="flex items-center gap-4">
-          <div className="border border-white/[0.07] px-4 py-3 text-center">
-            <p className="text-[10px] font-bold tracking-widest uppercase text-gray-600">Weeks Hit</p>
-            <p className="text-xl font-bold text-white">{weeksHit}<span className="text-xs text-gray-600 font-normal">/{WEEKS}</span></p>
+          <div className="rounded-xl border border-rule px-4 py-3 text-center">
+            <p className="font-mono text-[11px] tracking-[0.12em] uppercase text-ink-3">Weeks Hit</p>
+            <p className="text-xl font-bold text-ink">{weeksHit}<span className="text-xs text-ink-3 font-normal">/{WEEKS}</span></p>
           </div>
-          <div className="border border-white/[0.07] px-4 py-3 text-center">
-            <p className="text-[10px] font-bold tracking-widest uppercase text-gray-600">Total Hours</p>
-            <p className="text-xl font-bold text-white">{totalHours.toFixed(1)}</p>
+          <div className="rounded-xl border border-rule px-4 py-3 text-center">
+            <p className="font-mono text-[11px] tracking-[0.12em] uppercase text-ink-3">Total Hours</p>
+            <p className="text-xl font-bold text-ink">{totalHours.toFixed(1)}</p>
           </div>
         </div>
       </div>
 
       {/* Starting goal editor */}
-      <div className="flex items-center gap-3 border border-white/[0.07] px-4 py-3">
-        <TrendingUp size={13} className="text-blue-400 shrink-0" />
-        <p className="text-xs text-gray-400 flex-1">Starting goal (week 1):</p>
+      <div className="flex items-center gap-3 rounded-xl border border-rule px-4 py-3">
+        <TrendingUp size={13} className="text-teal shrink-0" />
+        <p className="text-xs text-ink-2 flex-1">Starting goal (week 1):</p>
         {editGoal ? (
           <div className="flex items-center gap-2">
             <input type="number" min="1" max="40" value={goalDraft} onChange={e => setGoalDraft(e.target.value)} className={INPUT} style={{ width: 64 }} />
-            <span className="text-xs text-gray-500">hrs</span>
-            <button onClick={saveGoal} className="text-[10px] font-bold tracking-widest uppercase bg-blue-600 hover:bg-blue-500 text-white px-3 py-1 transition-all">Save</button>
-            <button onClick={() => setEditGoal(false)} className="text-[10px] font-bold tracking-widest uppercase text-gray-600 hover:text-gray-300 px-2 py-1 transition-all">Cancel</button>
+            <span className="text-xs text-ink-3">hrs</span>
+            <button onClick={saveGoal} className="font-mono text-[11px] tracking-[0.12em] uppercase bg-ink hover:bg-white text-[#0d0e0f] rounded-full px-3 py-1 transition-all">Save</button>
+            <button onClick={() => setEditGoal(false)} className="font-mono text-[11px] tracking-[0.12em] uppercase text-ink-3 hover:text-ink-2 px-2 py-1 transition-all">Cancel</button>
           </div>
         ) : (
           <div className="flex items-center gap-2">
-            <span className="text-sm font-mono font-bold text-white">{start} hrs</span>
-            <button onClick={() => { setGoalDraft(String(start)); setEditGoal(true) }} className="text-[10px] font-bold tracking-widest uppercase text-blue-500 hover:text-blue-400 transition-colors">Edit</button>
+            <span className="text-sm font-mono font-bold text-ink">{start} hrs</span>
+            <button onClick={() => { setGoalDraft(String(start)); setEditGoal(true) }} className="font-mono text-[11px] tracking-[0.12em] uppercase text-teal hover:text-teal transition-colors">Edit</button>
           </div>
         )}
       </div>
@@ -90,16 +90,16 @@ export default function HoursTracker() {
           const pct = played !== null ? Math.min((played / goal) * 100, 100) : 0
 
           return (
-            <div key={w} className={`border transition-all ${isEditing ? 'border-blue-600/30 bg-white/[0.03]' : 'border-white/[0.07] hover:border-white/[0.12] cursor-pointer'}`}
+            <div key={w} className={`rounded-xl border transition-all ${isEditing ? 'border-teal/30 bg-paper-3' : 'border-rule hover:border-ink-3/40 cursor-pointer'}`}
               onClick={!isEditing ? () => startEditWeek(w) : undefined}
             >
               <div className="flex items-center gap-4 px-4 py-3">
                 {hit
-                  ? <CheckCircle2 size={13} className="text-blue-400 shrink-0" />
-                  : <Circle size={13} className="text-gray-700 shrink-0" />
+                  ? <CheckCircle2 size={13} className="text-teal shrink-0" />
+                  : <Circle size={13} className="text-ink-3/70 shrink-0" />
                 }
-                <span className="text-xs text-gray-400 w-40 shrink-0">{weekLabel(w)}</span>
-                <span className="text-[11px] text-gray-600 w-16 shrink-0">Goal: {goal}h</span>
+                <span className="text-xs text-ink-2 w-40 shrink-0">{weekLabel(w)}</span>
+                <span className="text-[11px] text-ink-3 w-16 shrink-0">Goal: {goal}h</span>
 
                 {isEditing ? (
                   <div className="flex items-center gap-2 ml-auto" onClick={e => e.stopPropagation()}>
@@ -110,21 +110,21 @@ export default function HoursTracker() {
                       className={INPUT}
                       autoFocus
                     />
-                    <span className="text-xs text-gray-500">hrs</span>
-                    <button onClick={() => saveHours(w)} className="text-[10px] font-bold tracking-widest uppercase bg-blue-600 hover:bg-blue-500 text-white px-3 py-1 transition-all">Save</button>
-                    <button onClick={() => setEditingWeek(null)} className="text-[10px] font-bold tracking-widest uppercase text-gray-600 hover:text-gray-300 px-2 py-1 transition-all">Cancel</button>
+                    <span className="text-xs text-ink-3">hrs</span>
+                    <button onClick={() => saveHours(w)} className="font-mono text-[11px] tracking-[0.12em] uppercase bg-ink hover:bg-white text-[#0d0e0f] rounded-full px-3 py-1 transition-all">Save</button>
+                    <button onClick={() => setEditingWeek(null)} className="font-mono text-[11px] tracking-[0.12em] uppercase text-ink-3 hover:text-ink-2 px-2 py-1 transition-all">Cancel</button>
                   </div>
                 ) : (
                   <>
-                    <div className="flex-1 h-1 bg-white/[0.05] hidden sm:block">
+                    <div className="flex-1 h-1 rounded-full overflow-hidden bg-rule hidden sm:block">
                       {played !== null && (
                         <div
-                          className={`h-full transition-all ${hit ? 'bg-blue-500' : 'bg-blue-900'}`}
+                          className={`h-full transition-all ${hit ? 'bg-teal' : 'bg-teal/30'}`}
                           style={{ width: `${pct}%` }}
                         />
                       )}
                     </div>
-                    <span className={`text-sm font-mono font-bold ml-4 w-12 text-right ${played !== null ? (hit ? 'text-blue-400' : 'text-gray-400') : 'text-gray-700'}`}>
+                    <span className={`text-sm font-mono font-bold ml-4 w-12 text-right ${played !== null ? (hit ? 'text-teal' : 'text-ink-2') : 'text-ink-3/70'}`}>
                       {played !== null ? `${played}h` : '—'}
                     </span>
                   </>

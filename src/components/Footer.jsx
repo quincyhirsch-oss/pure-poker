@@ -1,26 +1,51 @@
 import { Link } from 'react-router-dom'
+import { Logo, CALENDLY } from './Navbar'
+
+const cols = [
+  {
+    title: 'Get better',
+    links: [
+      { label: '1-on-1 coaching', to: '/coaching' },
+      { label: 'Hand reviews', to: '/reviews' },
+    ],
+  },
+  {
+    title: 'Pure Poker',
+    links: [
+      { label: 'About Quincy', to: '/about' },
+      { label: 'Student results', to: '/testimonials' },
+    ],
+  },
+]
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/[0.05] py-10">
-      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-5">
-        <div className="flex items-center gap-2.5">
-          <div className="w-6 h-6 bg-blue-600 flex items-center justify-center font-black text-[9px]">PP</div>
-          <span className="font-bold text-[11px] tracking-[0.2em] uppercase text-white">Pure Poker</span>
+    <footer className="border-t border-rule/70 mt-10">
+      <div className="wrap py-14 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <Logo />
+          <p className="mt-4 max-w-xs text-sm text-ink-3 leading-relaxed">
+            Private coaching and async hand reviews from a high-stakes pro.
+          </p>
+          <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-6 !py-2">
+            Book coaching
+          </a>
         </div>
-        <div className="flex items-center gap-7">
-          {[
-            { label: 'Tracker', to: '/tracker' },
-            { label: 'Coaching', to: '/coaching' },
-            { label: 'About', to: '/about' },
-            { label: 'Testimonials', to: '/testimonials' },
-          ].map(({ label, to }) => (
-            <Link key={to} to={to} className="text-[12px] text-gray-700 hover:text-gray-400 transition-colors font-medium tracking-wide">
-              {label}
-            </Link>
-          ))}
-        </div>
-        <p className="text-[11px] text-gray-800">© 2026 Pure Poker</p>
+        {cols.map(col => (
+          <div key={col.title}>
+            <p className="eyebrow-muted mb-4">{col.title}</p>
+            <ul className="space-y-2.5">
+              {col.links.map(l => (
+                <li key={l.to}>
+                  <Link to={l.to} className="text-sm text-ink-2 hover:text-ink transition-colors">{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="wrap pb-10">
+        <p className="font-mono text-[11px] text-ink-3/70">© 2026 Pure Poker</p>
       </div>
     </footer>
   )

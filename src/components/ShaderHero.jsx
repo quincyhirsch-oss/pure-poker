@@ -1,114 +1,112 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { MeshGradient } from '@paper-design/shaders-react'
-import { motion } from 'framer-motion'
+import { motion, useInView, animate } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 import { stats } from '../data/curriculum'
+import { PRICE_PER_MIN, money } from '../data/reviews'
+import { CALENDLY } from './Navbar'
+
+const ease = [0.22, 1, 0.36, 1]
+
+// Counts the numeric part of a stat up from 0 (keeps prefix/suffix, e.g. "$233K+").
+function CountUp({ value }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true })
+  const m = value.match(/^([^\d]*)([\d.,]+)(.*)$/)
+  const [shown, setShown] = useState(m ? `${m[1]}0${m[3]}` : value)
+  useEffect(() => {
+    if (!m || !inView) return
+    const target = parseFloat(m[2].replace(/,/g, ''))
+    const decimals = (m[2].split('.')[1] || '').length
+    const ctrl = animate(0, target, {
+      duration: 1.6, ease: [0.16, 1, 0.3, 1],
+      onUpdate: v => setShown(`${m[1]}${v.toFixed(decimals)}${m[3]}`),
+    })
+    return () => ctrl.stop()
+  }, [inView]) // eslint-disable-line react-hooks/exhaustive-deps
+  return <span ref={ref}>{shown}</span>
+}
 
 export default function ShaderHero() {
-  const containerRef = useRef(null)
+  const heroStats = [...stats, { value: money(PRICE_PER_MIN) + '/min', label: 'Async video hand reviews' }]
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-black relative overflow-hidden">
-
-      {/* Mesh gradient — very dark, almost black. Just a subtle movement */}
-      <div className="absolute inset-0 opacity-60">
+    <section className="relative min-h-screen overflow-hidden bg-paper">
+      {/* Slow-moving mesh gradient in the brand colors */}
+      <div className="absolute inset-0 opacity-70">
         <MeshGradient
-          className="w-full h-full"
-          colors={['#000000', '#0a1628', '#0f2040', '#000510', '#000000']}
-          speed={0.2}
-          backgroundColor="#000000"
+          className="h-full w-full"
+          colors={['#131415', '#123a36', '#1c2a4a', '#2a2147', '#131415']}
+          speed={0.22}
         />
       </div>
+      <div className="pointer-events-none absolute inset-0 bg-paper/45" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-paper via-paper/40 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-paper" />
 
-      {/* Strong dark overlay — makes everything readable */}
-      <div className="absolute inset-0 bg-black/60 pointer-events-none" />
-
-      {/* Extra darkness concentrated bottom-left where text lives */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/30 to-transparent pointer-events-none" />
-
-      {/* Faint blue glow — top right, stays out of the way */}
-      <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-blue-700/10 blur-[120px] pointer-events-none" />
-
-      {/* Content */}
-      <main className="absolute bottom-10 left-10 z-20 max-w-2xl">
-
-        {/* Badge */}
-        <motion.div
-          className="inline-flex items-center gap-2 px-3 py-1.5 border border-white/10 bg-white/[0.04] backdrop-blur-sm mb-8"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+      <div className="wrap relative z-10 flex min-h-screen flex-col justify-end pb-14 pt-32">
+        <motion.span
+          className="chip mb-8 self-start backdrop-blur-sm"
+          initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.15, ease }}
         >
-          <span className="w-1.5 h-1.5 bg-blue-400" />
-          <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400">
-            Pure Poker Consulting
-          </span>
-        </motion.div>
+          <span className="dot bg-teal" /> Pure Poker Coaching
+        </motion.span>
 
-        {/* Headline — solid white, no gradient fighting the bg */}
-        <motion.h1
-          className="text-[clamp(44px,7vw,96px)] font-black tracking-[-0.03em] leading-[0.9] mb-6"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span className="text-white">Stop Guessing.</span>
-          <br />
-          <span className="text-white">Start Winning.</span>
-        </motion.h1>
+        <h1 className="h-display max-w-4xl">
+          {['Stop guessing.', 'Start winning.'].map((line, i) => (
+            <motion.span
+              key={line}
+              className={`block ${i === 1 ? 'grad-text' : ''}`}
+              initial={{ opacity: 0, y: 34, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.8, delay: 0.25 + i * 0.14, ease }}
+            >
+              {line}
+            </motion.span>
+          ))}
+        </h1>
 
-        {/* Subheadline */}
         <motion.p
-          className="text-gray-300 text-[17px] leading-relaxed max-w-lg mb-10"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="lede mt-6 max-w-xl"
+          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.55, ease }}
         >
-          Private 1-on-1 coaching that separates crushers from casual players —
+          Private 1-on-1 coaching and async video hand reviews from a high-stakes pro —
           a clear, structured path to turning poker into real, sustainable income.
         </motion.p>
 
-        {/* CTAs */}
         <motion.div
-          className="flex items-center gap-4 mb-14"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-9 flex flex-wrap gap-3"
+          initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.68, ease }}
         >
-          <a
-            href="https://calendly.com/purepoker"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold px-7 py-3.5 text-[12px] tracking-widest uppercase transition-colors"
-          >
-            Book Coaching
-            <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+          <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn-primary group">
+            Book coaching <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
           </a>
-          <Link
-            to="/tracker"
-            className="border border-white/20 hover:border-white/30 text-white font-bold px-7 py-3.5 text-[12px] tracking-widest uppercase transition-all hover:bg-white/[0.04]"
-          >
-            Free Results Tracker
-          </Link>
+          <Link to="/reviews" className="btn-ghost backdrop-blur-sm">Get a hand review</Link>
         </motion.div>
 
-        {/* Stats */}
         <motion.div
-          className="flex items-center gap-10"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.7 }}
+          className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-rule bg-rule lg:grid-cols-4"
+          initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.82, ease }}
         >
-          {stats.map(({ value, label }) => (
-            <div key={value}>
-              <div className="text-xl font-black text-white">{value}</div>
-              <div className="text-[11px] text-gray-400 font-medium mt-0.5">{label}</div>
+          {heroStats.map(({ value, label }) => (
+            <div key={label} className="bg-paper-2/85 px-5 py-5 backdrop-blur-sm">
+              <div className="text-[28px] font-bold leading-none tracking-[-0.03em] text-ink"><CountUp value={value} /></div>
+              <div className="mt-2 text-[13px] text-ink-3">{label}</div>
             </div>
           ))}
         </motion.div>
-      </main>
 
-    </div>
+        <motion.a
+          href="#reviews"
+          aria-label="Scroll down"
+          className="mx-auto mt-10 text-ink-3 hover:text-ink"
+          initial={{ opacity: 0 }} animate={{ opacity: 1, y: [0, 6, 0] }}
+          transition={{ opacity: { delay: 1.2 }, y: { repeat: Infinity, duration: 2, ease: 'easeInOut' } }}
+        >
+          <ChevronDown size={20} />
+        </motion.a>
+      </div>
+    </section>
   )
 }

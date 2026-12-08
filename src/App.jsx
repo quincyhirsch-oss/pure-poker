@@ -1,12 +1,21 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import Aurora from './components/Aurora'
 import Home from './pages/Home'
 import About from './pages/About'
 import Coaching from './pages/Coaching'
 import TestimonialsPage from './pages/TestimonialsPage'
-import Tracker from './pages/Tracker'
+import Reviews from './pages/Reviews'
+
+// Scroll to top on page change (hash links handle their own scrolling).
+function ScrollToTop() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => { if (!hash) window.scrollTo(0, 0) }, [pathname, hash])
+  return null
+}
 
 function AnimatedRoutes() {
   const location = useLocation()
@@ -15,10 +24,12 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/"              element={<Home />} />
-        <Route path="/tracker"       element={<Tracker />} />
+        <Route path="/reviews"       element={<Reviews />} />
         <Route path="/coaching"      element={<Coaching />} />
         <Route path="/about"         element={<About />} />
         <Route path="/testimonials"  element={<TestimonialsPage />} />
+        {/* old links (e.g. /tracker) land on the home page */}
+        <Route path="*"              element={<Navigate to="/" replace />} />
       </Routes>
     </AnimatePresence>
   )
@@ -27,7 +38,9 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen flex flex-col bg-black text-white">
+      <ScrollToTop />
+      <Aurora />
+      <div className="relative min-h-screen flex flex-col text-ink">
         <Navbar />
         <main className="flex-1">
           <AnimatedRoutes />

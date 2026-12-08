@@ -3,13 +3,26 @@ import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 
+export const CALENDLY = 'https://calendly.com/purepoker'
+
 const links = [
   { label: 'Home', to: '/' },
-  { label: 'Tracker', to: '/tracker' },
+  { label: 'Hand Reviews', to: '/reviews' },
   { label: 'Coaching', to: '/coaching' },
   { label: 'About', to: '/about' },
-  { label: 'Testimonials', to: '/testimonials' },
+  { label: 'Results', to: '/testimonials' },
 ]
+
+export function Logo() {
+  return (
+    <Link to="/" className="flex items-center gap-2.5">
+      <span className="grad-line flex h-7 w-7 items-center justify-center rounded-lg text-[11px] font-bold text-[#0d0e0f]">
+        PP
+      </span>
+      <span className="text-[15px] font-semibold tracking-[-0.01em] text-ink">Pure Poker</span>
+    </Link>
+  )
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -18,6 +31,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -25,73 +39,47 @@ export default function Navbar() {
   useEffect(() => setMenuOpen(false), [location])
 
   return (
-    <motion.nav
-      initial={{ opacity: 0, y: -12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? 'bg-black/85 backdrop-blur-xl border-b border-white/[0.04]'
-          : 'bg-transparent'
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled || menuOpen ? 'bg-paper/85 backdrop-blur-xl border-b border-rule/70' : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-[60px]">
+      <div className="wrap flex h-16 items-center justify-between">
+        <Logo />
 
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="w-7 h-7 bg-blue-600 flex items-center justify-center font-black text-[10px] tracking-tight group-hover:bg-blue-500 transition-colors">
-            PP
-          </div>
-          <span className="font-bold text-[11px] tracking-[0.2em] uppercase text-white">Pure Poker</span>
-        </Link>
-
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-7">
+        <nav className="hidden md:flex items-center gap-7" aria-label="Main">
           {links.map(({ label, to }) => {
             const active = location.pathname === to
             return (
-              <Link
-                key={to}
-                to={to}
-                className="relative text-[13px] font-medium transition-colors group"
-              >
-                <span className={active ? 'text-white' : 'text-gray-500 group-hover:text-gray-200 transition-colors'}>
-                  {label}
-                </span>
+              <Link key={to} to={to} className="relative text-sm">
+                <span className={active ? 'text-teal' : 'text-ink-2 hover:text-ink transition-colors'}>{label}</span>
                 {active && (
                   <motion.span
-                    layoutId="nav-indicator"
-                    className="absolute -bottom-[21px] left-0 right-0 h-px bg-blue-500"
+                    layoutId="nav-underline"
+                    className="absolute -bottom-1.5 left-0 right-0 h-[2px] rounded-full bg-teal"
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   />
                 )}
               </Link>
             )
           })}
-        </div>
+        </nav>
 
-        {/* CTA */}
-        <div className="hidden md:flex items-center gap-4">
-          <a
-            href="https://calendly.com/purepoker"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-blue-600 hover:bg-blue-500 text-white text-[12px] font-bold px-5 py-2 tracking-wide uppercase transition-colors"
-          >
-            Book Coaching
+        <div className="hidden md:block">
+          <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn-primary !py-2">
+            Book coaching
           </a>
         </div>
 
-        {/* Mobile toggle */}
         <button
-          className="md:hidden text-gray-500 hover:text-white transition-colors"
+          className="md:hidden text-ink-2 hover:text-ink transition-colors"
           onClick={() => setMenuOpen(o => !o)}
+          aria-label="Toggle menu"
         >
-          {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -99,26 +87,25 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden overflow-hidden bg-black border-t border-white/[0.04]"
+            className="md:hidden overflow-hidden"
           >
-            <div className="px-6 py-5 flex flex-col gap-4">
+            <div className="wrap flex flex-col gap-4 pb-6 pt-2">
               {links.map(({ label, to }) => (
-                <Link key={to} to={to} className="text-sm font-medium text-gray-400 hover:text-white transition-colors">
+                <Link
+                  key={to}
+                  to={to}
+                  className={`text-base ${location.pathname === to ? 'text-teal' : 'text-ink-2'}`}
+                >
                   {label}
                 </Link>
               ))}
-              <a
-                href="https://calendly.com/purepoker"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-5 py-3 tracking-widest uppercase text-center transition-colors mt-2"
-              >
-                Book Coaching
+              <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn-primary mt-2">
+                Book coaching
               </a>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </header>
   )
 }

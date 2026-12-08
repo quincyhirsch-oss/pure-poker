@@ -123,15 +123,15 @@ export default function ResultsGraph({ data, graphId, label, sublabel, xTicks, y
   }, [inView])
 
   return (
-    <div ref={containerRef} className="border border-white/[0.07] p-5">
+    <div ref={containerRef} className="rounded-xl border border-rule p-5">
       {(label || sublabel) && (
         <div className="mb-4">
           {sublabel && (
-            <p className="text-[10px] font-bold tracking-[0.18em] uppercase text-blue-500/70 mb-1">
+            <p className="font-mono text-[11px] tracking-[0.12em] uppercase text-teal/70 mb-1">
               {sublabel}
             </p>
           )}
-          {label && <p className="text-sm font-bold text-white">{label}</p>}
+          {label && <p className="text-sm font-bold text-ink">{label}</p>}
         </div>
       )}
 
@@ -142,14 +142,14 @@ export default function ResultsGraph({ data, graphId, label, sublabel, xTicks, y
       >
         <defs>
           <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%"   stopColor="#3b82f6" stopOpacity="0.14" />
-            <stop offset="100%" stopColor="#3b82f6" stopOpacity="0"    />
+            <stop offset="0%"   stopColor="#5fd0bb" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#5fd0bb" stopOpacity="0"    />
           </linearGradient>
           <clipPath id={clipId}>
             <rect
               x={PAD.left - 1}
               y={PAD.top - 4}
-              width={clipW + 2}
+              width={Math.max(0, clipW + 2)}
               height={PH + 8}
             />
           </clipPath>
@@ -223,7 +223,7 @@ export default function ResultsGraph({ data, graphId, label, sublabel, xTicks, y
         <path
           d={linePath}
           fill="none"
-          stroke="#3b82f6"
+          stroke="#5fd0bb"
           strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
