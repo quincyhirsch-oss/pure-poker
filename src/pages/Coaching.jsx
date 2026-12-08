@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import PageTransition from '../components/PageTransition'
 import PageHeader from '../components/PageHeader'
 import Reveal, { RevealGroup, RevealItem } from '../components/Reveal'
+import ShineCard from '../components/fx/ShineCard'
 
 const packages = [
   {
@@ -93,6 +94,7 @@ export default function Coaching() {
 
 function PackageCard({ pkg }) {
   return (
+    <ShineCard max={6} disabled={pkg.comingSoon} className="h-full rounded-[14px]">
     <motion.div
       whileHover={!pkg.comingSoon ? { borderColor: 'rgba(255,255,255,0.14)' } : {}}
       className={`relative flex flex-col rounded-[14px] border p-6 overflow-hidden transition-colors h-full ${
@@ -151,5 +153,6 @@ function PackageCard({ pkg }) {
         </button>
       )}
     </motion.div>
+    </ShineCard>
   )
 }

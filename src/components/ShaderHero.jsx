@@ -1,38 +1,24 @@
-import { useEffect, useRef, useState } from 'react'
 import { MeshGradient } from '@paper-design/shaders-react'
-import { motion, useInView, animate } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 import { stats } from '../data/curriculum'
 import { PRICE_PER_MIN, money } from '../data/reviews'
 import { CALENDLY } from './Navbar'
+import ChipStat from './fx/ChipStat'
+import { useSpotlight, SpotlightLayers } from './fx/Spotlight'
 
 const ease = [0.22, 1, 0.36, 1]
 
-// Counts the numeric part of a stat up from 0 (keeps prefix/suffix, e.g. "$233K+").
-function CountUp({ value }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true })
-  const m = value.match(/^([^\d]*)([\d.,]+)(.*)$/)
-  const [shown, setShown] = useState(m ? `${m[1]}0${m[3]}` : value)
-  useEffect(() => {
-    if (!m || !inView) return
-    const target = parseFloat(m[2].replace(/,/g, ''))
-    const decimals = (m[2].split('.')[1] || '').length
-    const ctrl = animate(0, target, {
-      duration: 1.6, ease: [0.16, 1, 0.3, 1],
-      onUpdate: v => setShown(`${m[1]}${v.toFixed(decimals)}${m[3]}`),
-    })
-    return () => ctrl.stop()
-  }, [inView]) // eslint-disable-line react-hooks/exhaustive-deps
-  return <span ref={ref}>{shown}</span>
-}
-
 export default function ShaderHero() {
   const heroStats = [...stats, { value: money(PRICE_PER_MIN) + '/min', label: 'Async video hand reviews' }]
+  const lamp = useSpotlight()
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-paper">
+    <section
+      ref={lamp.ref} style={lamp.style} onMouseMove={lamp.onMouseMove} onMouseLeave={lamp.onMouseLeave}
+      className="relative min-h-screen overflow-hidden bg-paper"
+    >
       {/* Slow-moving mesh gradient in the brand colors */}
       <div className="absolute inset-0 opacity-70">
         <MeshGradient
@@ -44,6 +30,8 @@ export default function ShaderHero() {
       <div className="pointer-events-none absolute inset-0 bg-paper/45" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-paper via-paper/40 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-paper" />
+      {/* lamp that follows the mouse */}
+      <SpotlightLayers size={340} />
 
       <div className="wrap relative z-10 flex min-h-screen flex-col justify-end pb-14 pt-32">
         <motion.span
@@ -89,10 +77,9 @@ export default function ShaderHero() {
           className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-rule bg-rule lg:grid-cols-4"
           initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.82, ease }}
         >
-          {heroStats.map(({ value, label }) => (
+          {heroStats.map(({ value, label }, i) => (
             <div key={label} className="bg-paper-2/85 px-5 py-5 backdrop-blur-sm">
-              <div className="text-[28px] font-bold leading-none tracking-[-0.03em] text-ink"><CountUp value={value} /></div>
-              <div className="mt-2 text-[13px] text-ink-3">{label}</div>
+              <ChipStat bare value={value} label={label} chips={6} delay={0.9 + i * 0.12} />
             </div>
           ))}
         </motion.div>

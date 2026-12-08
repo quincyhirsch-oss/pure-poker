@@ -2,12 +2,13 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { testimonials } from '../data/curriculum'
 import Reveal from './Reveal'
+import ShineCard from './fx/ShineCard'
 
 export function TestimonialCard({ t, children }) {
   const name = t.name || 'Coaching student'
   const initials = t.name ? t.name.split(' ').map(n => n[0]).join('') : 'CS'
   return (
-    <div className="card flex h-full flex-col p-7 md:p-9">
+    <ShineCard max={5} className="card flex h-full flex-col p-7 md:p-9">
       <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-teal mb-5">{t.stakes}</p>
       <blockquote className="text-[17px] leading-[1.7] text-ink-2">“{t.quote}”</blockquote>
       {children}
@@ -24,7 +25,7 @@ export function TestimonialCard({ t, children }) {
           <div className="text-xs text-ink-3">{t.resultSub || 'after coaching'}</div>
         </div>
       </div>
-    </div>
+    </ShineCard>
   )
 }
 

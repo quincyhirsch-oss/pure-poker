@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Play, Film } from 'lucide-react'
+import HandStrip from './fx/HandStrip'
 
 // Lightweight YouTube embed: shows the thumbnail until clicked, then loads the
 // privacy-enhanced player. Empty youtubeId → "coming soon" placeholder card.
 export default function VideoSample({ sample, index }) {
   const [playing, setPlaying] = useState(false)
-  const { youtubeId, title, description, length } = sample
+  const { youtubeId, title, description, length, hand } = sample
   const label = title || `Sample review ${index + 1}`
 
   return (
@@ -52,6 +53,7 @@ export default function VideoSample({ sample, index }) {
       <div className="p-5 flex-1">
         <h3 className="h-card">{label}</h3>
         {description && <p className="mt-1.5 text-sm text-ink-2 leading-relaxed">{description}</p>}
+        {hand && <div className="mt-5 border-t border-rule pt-4"><HandStrip hand={hand} /></div>}
       </div>
     </div>
   )

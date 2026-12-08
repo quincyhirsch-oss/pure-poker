@@ -9,6 +9,7 @@ import About from './pages/About'
 import Coaching from './pages/Coaching'
 import TestimonialsPage from './pages/TestimonialsPage'
 import Reviews from './pages/Reviews'
+import Lab from './pages/Lab'
 
 // Scroll to top on page change (hash links handle their own scrolling).
 function ScrollToTop() {
@@ -28,6 +29,8 @@ function AnimatedRoutes() {
         <Route path="/coaching"      element={<Coaching />} />
         <Route path="/about"         element={<About />} />
         <Route path="/testimonials"  element={<TestimonialsPage />} />
+        {/* effects lab: temporary, not in the nav */}
+        <Route path="/lab"           element={<Lab />} />
         {/* old links (e.g. /tracker) land on the home page */}
         <Route path="*"              element={<Navigate to="/" replace />} />
       </Routes>

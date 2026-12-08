@@ -110,17 +110,28 @@ function ReviewMock() {
           ))}
         </div>
 
-        {/* Telestrator circle drawn around the newest card */}
-        {s.board > 0 && (
-          <svg key={`ring-${step}`} className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 320 180">
-            <motion.ellipse
-              cx={160 + (s.board - 3) * 24 - (s.board === 3 ? 24 : 0)} cy="92" rx={s.board === 3 ? 62 : 26} ry="40"
-              fill="none" stroke="#5fd0bb" strokeWidth="2" strokeLinecap="round"
-              initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 0.9 }}
-              transition={{ duration: 0.9, delay: 0.5, ease }}
-            />
-          </svg>
-        )}
+        {/* Telestrator circle drawn around the newest card(s). Sized in px from the card grid
+            (42px cards, 6px gap) so it stays centered on the card at any screen width. */}
+        {s.board > 0 && (() => {
+          const STEP = 48
+          const center = s.board === 3 ? -STEP : (s.board - 1 - 2) * STEP   // flop ring around cards 0-2, else the new card
+          const rx = s.board === 3 ? 84 : 32, ry = 42
+          return (
+            <svg
+              key={`ring-${step}`}
+              className="pointer-events-none absolute left-1/2 top-1/2"
+              width={rx * 2 + 8} height={ry * 2 + 8}
+              style={{ transform: `translate(calc(-50% + ${center}px), -50%)` }}
+            >
+              <motion.ellipse
+                cx={rx + 4} cy={ry + 4} rx={rx} ry={ry}
+                fill="none" stroke="#5fd0bb" strokeWidth="2" strokeLinecap="round"
+                initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 0.9 }}
+                transition={{ duration: 0.9, delay: 0.5, ease }}
+              />
+            </svg>
+          )
+        })()}
 
         <AnimatePresence mode="wait">
           <motion.div

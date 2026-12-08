@@ -22,6 +22,9 @@ export const REVIEW_EMAIL = ''
 // For each video paste the ID — the part after `v=` in the URL, e.g.
 //   https://www.youtube.com/watch?v=dQw4w9WgXcQ  →  youtubeId: 'dQw4w9WgXcQ'
 // Entries with an empty youtubeId show as "Sample coming soon".
+// Optional `hand` shows the hand under the video as 4-color cards, e.g.
+//   hand: { heroLabel: 'Hero (UTG)', hero: ['As', '5s'], board: ['Ad', 'Ks', 'Qs'] }
+// Card codes: rank A K Q J T 9 … 2, then suit s h d c.
 export const SAMPLES = [
   { youtubeId: '', title: '', description: '', length: '' },
   { youtubeId: '', title: '', description: '', length: '' },
