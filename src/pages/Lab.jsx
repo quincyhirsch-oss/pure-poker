@@ -51,7 +51,7 @@ export default function Lab() {
 
       <Demo n={3} title="Spotlight cursor" how="A soft lamp follows your mouse and shows a faint felt texture underneath. Move your mouse over the box.">
         <Spotlight className="px-8 md:px-14 py-20">
-          <h3 className="h-display">Stop guessing.<br /><span className="grad-text">Start winning.</span></h3>
+          <h3 className="h-display">Stop guessing.<br /><span className="grad-text">Start knowing why.</span></h3>
           <p className="lede mt-6 max-w-xl">Private 1-on-1 coaching and async video hand reviews.</p>
         </Spotlight>
       </Demo>

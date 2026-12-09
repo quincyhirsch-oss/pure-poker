@@ -42,7 +42,7 @@ export default function ShaderHero() {
         </motion.span>
 
         <h1 className="h-display max-w-4xl">
-          {['Stop guessing.', 'Start winning.'].map((line, i) => (
+          {['Stop guessing.', 'Start knowing why.'].map((line, i) => (
             <motion.span
               key={line}
               className={`block ${i === 1 ? 'grad-text' : ''}`}
@@ -85,7 +85,7 @@ export default function ShaderHero() {
         </motion.div>
 
         <motion.a
-          href="#reviews"
+          href="#coaching"
           aria-label="Scroll down"
           className="mx-auto mt-10 text-ink-3 hover:text-ink"
           initial={{ opacity: 0 }} animate={{ opacity: 1, y: [0, 6, 0] }}

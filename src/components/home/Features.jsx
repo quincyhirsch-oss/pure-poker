@@ -35,7 +35,7 @@ function useTimedSteps(durations) {
   return [ref, step, inView]
 }
 
-function FeatureRow({ id, eyebrow, title, body, bullets, cta, mock, flip }) {
+function FeatureRow({ id, eyebrow, title, body, quote, bullets, cta, mock, flip }) {
   return (
     <section id={id} className="scroll-mt-24 border-t border-rule/60 py-24 md:py-32">
       <div className="wrap grid items-center gap-12 lg:gap-16 lg:grid-cols-2">
@@ -43,6 +43,12 @@ function FeatureRow({ id, eyebrow, title, body, bullets, cta, mock, flip }) {
           <p className="eyebrow-muted mb-4">{eyebrow}</p>
           <h2 className="h-section">{title}</h2>
           <p className="lede mt-5">{body}</p>
+          {quote && (
+            <figure className="mt-7 border-l-2 border-teal/50 pl-5">
+              <p className="eyebrow mb-2">{quote.label}</p>
+              <blockquote className="text-[16px] leading-relaxed text-ink">{quote.text}</blockquote>
+            </figure>
+          )}
           <ul className="mt-7 space-y-3.5">
             {bullets.map(([strong, rest], i) => (
               <motion.li
@@ -370,7 +376,33 @@ export default function Features() {
   return (
     <>
       <FeatureRow
+        id="coaching"
+        eyebrow="1-on-1 coaching"
+        title={<>Want to move faster?<br />Work directly with me.</>}
+        body="Private sessions built around your game, your leaks and your goals. We review hands, build your ranges and develop the mental edge to back it up."
+        quote={{
+          label: 'My philosophy',
+          // Quincy's own words, from the About page
+          text: 'Poker mastery comes from understanding the why behind every decision. GTO fundamentals, combined with practical, exploitative adjustments based on real opponents.',
+        }}
+        bullets={[
+          ['Hand history review.', 'Deep dives into your sessions — the real leaks, not just the obvious ones.'],
+          ['Study and prepared materials.', 'Materials I prepare for you, plus study materials to work through between sessions.'],
+          ['Personalized roadmap.', 'A clear, structured plan from your current stakes to where you want to be.'],
+          ['Ongoing accountability.', 'Study assignments and direct access between sessions.'],
+        ]}
+        cta={
+          <div className="flex flex-wrap gap-3">
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn-primary">Book a session <ArrowRight size={15} /></a>
+            <Link to="/coaching" className="btn-ghost">View packages</Link>
+          </div>
+        }
+        mock={<CoachingMock />}
+      />
+
+      <FeatureRow
         id="reviews"
+        flip
         eyebrow={`Hand reviews · ${money(PRICE_PER_MIN)} / min`}
         title={<>Send your hands.<br />Get a video back.</>}
         body="Submit your hand histories and the questions you have about them. I record a screen-share breakdown on my own time and send you the video — no scheduling, no live call."
@@ -386,26 +418,6 @@ export default function Features() {
           </div>
         }
         mock={<ReviewMock />}
-      />
-
-      <FeatureRow
-        id="coaching"
-        flip
-        eyebrow="1-on-1 coaching"
-        title={<>Want to move faster?<br />Work directly with me.</>}
-        body="Private sessions built around your game, your leaks and your goals. We review hands, build your ranges and develop the mental edge to back it up."
-        bullets={[
-          ['Hand history review.', 'Deep dives into your sessions — the real leaks, not just the obvious ones.'],
-          ['Personalized roadmap.', 'A clear, structured plan from your current stakes to where you want to be.'],
-          ['Ongoing accountability.', 'Study assignments and direct access between sessions.'],
-        ]}
-        cta={
-          <div className="flex flex-wrap gap-3">
-            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn-primary">Book a session <ArrowRight size={15} /></a>
-            <Link to="/coaching" className="btn-ghost">View packages</Link>
-          </div>
-        }
-        mock={<CoachingMock />}
       />
     </>
   )

@@ -7,8 +7,8 @@ export const CALENDLY = 'https://calendly.com/purepoker'
 
 const links = [
   { label: 'Home', to: '/' },
-  { label: 'Hand Reviews', to: '/reviews' },
   { label: 'Coaching', to: '/coaching' },
+  { label: 'Hand Reviews', to: '/reviews' },
   { label: 'About', to: '/about' },
   { label: 'Results', to: '/testimonials' },
 ]
