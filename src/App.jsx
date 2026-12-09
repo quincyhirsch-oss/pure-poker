@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence, MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Aurora from './components/Aurora'
@@ -10,6 +10,7 @@ import Coaching from './pages/Coaching'
 import TestimonialsPage from './pages/TestimonialsPage'
 import Reviews from './pages/Reviews'
 import Lab from './pages/Lab'
+import Legal from './pages/Legal'
 
 // Scroll to top on page change (hash links handle their own scrolling).
 function ScrollToTop() {
@@ -29,6 +30,7 @@ function AnimatedRoutes() {
         <Route path="/coaching"      element={<Coaching />} />
         <Route path="/about"         element={<About />} />
         <Route path="/testimonials"  element={<TestimonialsPage />} />
+        <Route path="/legal"         element={<Legal />} />
         {/* effects lab: temporary, not in the nav */}
         <Route path="/lab"           element={<Lab />} />
         {/* old links (e.g. /tracker) land on the home page */}
@@ -41,15 +43,18 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <BrowserRouter>
+      <MotionConfig reducedMotion="user">
       <ScrollToTop />
+      <a href="#main" className="skip-link">Skip to content</a>
       <Aurora />
       <div className="relative min-h-screen flex flex-col text-ink">
         <Navbar />
-        <main className="flex-1">
+        <main id="main" tabIndex={-1} className="flex-1 outline-none">
           <AnimatedRoutes />
         </main>
         <Footer />
       </div>
+      </MotionConfig>
     </BrowserRouter>
   )
 }

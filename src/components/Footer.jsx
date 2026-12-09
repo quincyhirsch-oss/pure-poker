@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Logo, CALENDLY } from './Navbar'
+import { MIN_AGE } from '../data/legal'
 
 const cols = [
   {
@@ -45,7 +46,11 @@ export default function Footer() {
         ))}
       </div>
       <div className="wrap pb-10">
-        <p className="font-mono text-[11px] text-ink-3/70">© 2026 Pure Poker</p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-ink-3">
+          <span>© 2026 Pure Poker</span>
+          <Link to="/legal" className="hover:text-ink transition-colors">Terms & privacy</Link>
+          <span>Results vary. Coaching is education, not a guarantee. {MIN_AGE}+.</span>
+        </div>
       </div>
     </footer>
   )

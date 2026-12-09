@@ -6,6 +6,7 @@ import { stats } from '../data/curriculum'
 import { PRICE_PER_MIN, money } from '../data/reviews'
 import { CALENDLY } from './Navbar'
 import ChipStat from './fx/ChipStat'
+import { prefersReducedMotion } from '../lib/motion'
 import { useSpotlight, SpotlightLayers } from './fx/Spotlight'
 
 const ease = [0.22, 1, 0.36, 1]
@@ -24,7 +25,7 @@ export default function ShaderHero() {
         <MeshGradient
           className="h-full w-full"
           colors={['#131415', '#123a36', '#1c2a4a', '#2a2147', '#131415']}
-          speed={0.22}
+          speed={prefersReducedMotion() ? 0 : 0.22}
         />
       </div>
       <div className="pointer-events-none absolute inset-0 bg-paper/45" />

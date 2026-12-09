@@ -1,3 +1,4 @@
+import { prefersReducedMotion } from '../../lib/motion'
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 
@@ -24,6 +25,7 @@ function useCount(target, go, ms = 1400) {
   const [n, setN] = useState(0)
   useEffect(() => {
     if (!go) return
+    if (prefersReducedMotion()) { setN(target); return }
     let raf, t0
     const tick = now => {
       t0 ??= now

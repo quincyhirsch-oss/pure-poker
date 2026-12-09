@@ -213,7 +213,7 @@ function ReviewMock() {
   const rx = s.board === 3 ? STEP * 1.5 + 8 : CARD / 2 + 9, ry = CARD * 0.7 + 9
 
   return (
-    <div ref={ref} className="panel">
+    <div ref={ref} className="panel" role="img" aria-label="Example hand review: an animated table plays a 2/5 hand street by street, with each player's bets going into the pot.">
       <div className="panel-bar">
         <span className="flex items-center gap-2">
           <motion.span className="h-1.5 w-1.5 rounded-full bg-coral" animate={{ opacity: [1, 0.25, 1] }} transition={{ repeat: Infinity, duration: 1.4 }} />
@@ -298,7 +298,7 @@ function CoachingMock() {
   const [ref, step, inView] = useStep(3, 2400) // 0 = picking, 1 = confirmed, 2 = roadmap
   const picked = step >= 1
   return (
-    <div ref={ref} className="panel">
+    <div ref={ref} className="panel" role="img" aria-label="Example coaching booking: picking a session time, then a personal study roadmap.">
       <div className="panel-bar"><span>1-on-1 coaching</span><span className="normal-case tracking-normal">example</span></div>
       <div className="p-5">
         {/* Booking */}

@@ -1,3 +1,4 @@
+import { prefersReducedMotion } from '../lib/motion'
 import { useRef, useState, useEffect } from 'react'
 import { useInView } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
@@ -38,6 +39,7 @@ function DivergingChart({ lossEnd, winEnd, years }) {
 
   useEffect(() => {
     if (!inView) return
+    if (prefersReducedMotion()) { setT(1); return }
     const start = performance.now()
     const dur = 1300
     const tick = now => {
@@ -143,8 +145,8 @@ export default function ValueCalculator() {
           <Reveal className="card p-6 flex flex-col gap-6">
             <Slider label="Win-rate today" value={current} min={-60} max={10} step={5} onChange={setCurrent}
               format={v => `${money(v)} / hr`} hint="Where you're at now — most break-even players are quietly losing to rake." />
-            <Slider label="Win-rate after coaching" value={after} min={10} max={70} step={5} onChange={setAfter}
-              format={v => `${money(v)} / hr`} hint="Solid 2/5–5/10 winners run +$40–60/hr. Coaching is built to get you here." />
+            <Slider label="Win-rate you're aiming for" value={after} min={10} max={70} step={5} onChange={setAfter}
+              format={v => `${money(v)} / hr`} hint="Your target, your number. Not a promise of what coaching will do." />
             <Slider label="Hours at the table / week" value={hours} min={5} max={40} step={1} onChange={setHours}
               format={v => `${v} hrs`} />
             <Slider label="Over the next…" value={years} min={1} max={10} step={1} onChange={setYears}
@@ -154,7 +156,7 @@ export default function ValueCalculator() {
                 <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-3">That's a recurring</span>
                 <span className="text-lg font-semibold text-teal tabular-nums">{money(annual, { sign: false })}<span className="text-ink-3 text-sm"> / yr</span></span>
               </div>
-              <p className="text-[12px] text-ink-3 mt-1.5">Your annual winnings at the new rate — an income stream you keep for life.</p>
+              <p className="text-[12px] text-ink-3 mt-1.5">Your yearly winnings if you hit that rate.</p>
             </div>
           </Reveal>
 
@@ -167,22 +169,25 @@ export default function ValueCalculator() {
               <p className="text-sm text-ink-2 mt-4 leading-relaxed">
                 <span className="text-coral font-semibold">{money(lossEnd)}</span> if nothing changes
                 <span className="text-ink-3"> &nbsp;→&nbsp; </span>
-                <span className="text-teal font-semibold">{money(winEnd)}</span> with the right coaching
+                <span className="text-teal font-semibold">{money(winEnd)}</span> at your target rate
               </p>
             </div>
             <DivergingChart lossEnd={lossEnd} winEnd={winEnd} years={years} />
+            <p className="text-[12px] leading-relaxed text-ink-3">
+              Illustration only, using the numbers you enter. It isn't a prediction or a guarantee: results depend on you, your games and variance.
+            </p>
           </Reveal>
         </div>
 
         <Reveal delay={0.15} className="mt-5 card p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <p className="text-lg md:text-2xl font-semibold text-ink leading-snug tracking-[-0.02em]">
-              You're not paying for coaching. You're investing in a{' '}
-              <span className="text-teal">{money(annual, { sign: false })}/year</span> skill you keep for life.
+              You're not paying for coaching.{' '}
+              <span className="text-teal">You're investing in your win-rate.</span>
             </p>
             {paybackHours > 0 && (
               <p className="text-sm text-ink-3 mt-2.5">
-                A single session pays for itself in about <span className="text-ink font-medium">{paybackHours} hours</span> at the table — everything after that is yours.
+                At your target rate, a session would be covered by about <span className="text-ink font-medium">{paybackHours} hours</span> at the table.
               </p>
             )}
           </div>

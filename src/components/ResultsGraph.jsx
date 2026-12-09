@@ -1,3 +1,4 @@
+import { prefersReducedMotion } from '../lib/motion'
 import { useRef, useEffect, useState } from 'react'
 import { useInView } from 'framer-motion'
 
@@ -108,6 +109,7 @@ export default function ResultsGraph({ data, graphId, label, sublabel, xTicks, y
   // Animate on scroll into view
   useEffect(() => {
     if (!inView) return
+    if (prefersReducedMotion()) { setClipW(PW); return }
     const start    = performance.now()
     const duration = 2600
 

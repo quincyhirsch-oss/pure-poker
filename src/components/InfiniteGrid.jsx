@@ -1,5 +1,6 @@
 ﻿import { useId } from 'react'
 import { motion, useMotionValue, useMotionTemplate, useAnimationFrame } from 'framer-motion'
+import { prefersReducedMotion } from '../lib/motion'
 
 // Slowly drifting grid with a brighter teal reveal under the cursor.
 function GridPattern({ id, offsetX, offsetY, stroke }) {
@@ -23,6 +24,7 @@ export default function InfiniteGrid() {
   const oy = useMotionValue(0)
 
   useAnimationFrame(() => {
+    if (prefersReducedMotion()) return   // grid holds still
     ox.set((ox.get() + 0.3) % 44)
     oy.set((oy.get() + 0.3) % 44)
   })

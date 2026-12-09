@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { prefersReducedMotion } from '../../lib/motion'
 
 // Card that tilts toward the mouse while a foil-like color band slides across it.
 // No light circle (Quincy, 2026-12-08: "shine on the hover cards but no lamp").
@@ -6,7 +7,7 @@ import { useRef } from 'react'
 export default function ShineCard({ children, className = '', max = 8, disabled = false }) {
   const ref = useRef(null)
   function onMove(e) {
-    if (disabled) return
+    if (disabled || prefersReducedMotion()) return
     const el = ref.current, r = el.getBoundingClientRect()
     const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height
     el.style.transform = `perspective(1000px) rotateX(${(0.5 - py) * max}deg) rotateY(${(px - 0.5) * max}deg) translateY(-3px)`

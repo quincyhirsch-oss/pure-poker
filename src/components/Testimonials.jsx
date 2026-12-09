@@ -42,6 +42,7 @@ export default function Testimonials() {
             <Reveal key={t.name || t.quote.slice(0, 20)} delay={i * 0.1} className="h-full"><TestimonialCard t={t} /></Reveal>
           ))}
         </div>
+        <p className="mt-6 text-[13px] text-ink-3">Individual results vary. These are real students’ results, not typical or guaranteed outcomes.</p>
         <Reveal delay={0.15} className="mt-8">
           <Link to="/testimonials" className="btn-ghost">See student graphs <ArrowRight size={15} /></Link>
         </Reveal>

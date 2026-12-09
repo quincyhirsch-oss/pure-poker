@@ -14,7 +14,7 @@ export default function TestimonialsPage() {
         <PageHeader
           eyebrow="Results"
           title={<>Real players.<br /><span className="text-ink-3">Real results.</span></>}
-          lede="These aren't cherry-picked success stories — they're the typical outcome of the system, applied consistently."
+          lede="Real students, in their own words."
         />
 
         <div className="wrap max-w-4xl">
@@ -48,6 +48,10 @@ export default function TestimonialsPage() {
                 </TestimonialCard>
               </RevealItem>
             ))}
+
+            <RevealItem>
+              <p className="text-[13px] text-ink-3">Individual results vary. These are real students’ results, not typical or guaranteed outcomes.</p>
+            </RevealItem>
 
             <RevealItem>
               <div className="rounded-[14px] border border-dashed border-rule p-12 text-center">

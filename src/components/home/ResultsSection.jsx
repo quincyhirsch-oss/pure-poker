@@ -29,6 +29,7 @@ export default function ResultsSection() {
             ]}
           />
         </Reveal>
+        <p className="mt-4 text-[13px] text-ink-3">My personal results. They show what I've done, not what any student will earn.</p>
         <Reveal delay={0.1} className="mt-8">
           <Link to="/about" className="btn-ghost">More about me <ArrowRight size={15} /></Link>
         </Reveal>

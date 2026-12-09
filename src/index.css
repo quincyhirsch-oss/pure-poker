@@ -70,3 +70,28 @@
 ::-webkit-scrollbar-track { background: #131415; }
 ::-webkit-scrollbar-thumb { background: #2a2c31; border-radius: 6px; }
 ::-webkit-scrollbar-thumb:hover { background: #3a3d44; }
+
+/* ── Accessibility ─────────────────────────────────────────────────────────── */
+/* Visible focus ring for keyboard users (mouse clicks don't show it). */
+:focus-visible {
+  outline: 2px solid #5fd0bb;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+/* "Skip to content" link: hidden until a keyboard user tabs to it. */
+.skip-link {
+  position: fixed; left: 16px; top: -60px; z-index: 100;
+  padding: 10px 16px; border-radius: 999px;
+  background: #f3f4f6; color: #0d0e0f; font-size: 14px; font-weight: 500;
+  transition: top 0.15s;
+}
+.skip-link:focus { top: 16px; }
+/* Honour the device's "reduce motion" setting for CSS animations and transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
