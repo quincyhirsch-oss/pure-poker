@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight, Upload, Video, Inbox, Clock } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import PageHeader from '../components/PageHeader'
@@ -50,6 +50,8 @@ function PackCard({ pack }) {
           <span className="btn-disabled w-full">Payment coming soon</span>
         )}
       </div>
+      {/* shown before purchase: a disclosed no-refund policy is what wins chargeback disputes */}
+      <p className="mt-3 text-center text-[12px] text-ink-3">All sales final · <Link to="/legal#bookings" className="underline underline-offset-2 hover:text-ink">Terms</Link></p>
     </ShineCard>
   )
 }
