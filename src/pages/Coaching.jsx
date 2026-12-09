@@ -75,14 +75,14 @@ export default function Coaching() {
               { step: '04', icon: TrendingUp,    label: 'Improve',  desc: 'Apply the plan, track results, move up stakes.' },
             ].map(({ step, icon: Icon, label, desc }) => (
               <RevealItem key={step}>
-                <div className="flex flex-col rounded-xl border border-rule p-5">
+                <ShineCard max={7} className="flex h-full flex-col rounded-xl border border-rule p-5">
                   <span className="text-[10px] font-bold text-ink-3 mb-4">{step}</span>
                   <div className="w-8 h-8 rounded-lg border border-rule flex items-center justify-center mb-4">
                     <Icon size={13} className="text-teal" />
                   </div>
                   <div className="font-bold text-ink text-sm mb-1.5">{label}</div>
                   <div className="text-sm text-ink-2 leading-relaxed">{desc}</div>
-                </div>
+                </ShineCard>
               </RevealItem>
             ))}
           </RevealGroup>

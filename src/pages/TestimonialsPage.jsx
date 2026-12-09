@@ -5,6 +5,7 @@ import { RevealGroup, RevealItem } from '../components/Reveal'
 import ResultsGraph from '../components/ResultsGraph'
 import { TestimonialCard } from '../components/Testimonials'
 import { lorenzographData } from '../data/graphData'
+import ChipStat from '../components/fx/ChipStat'
 
 export default function TestimonialsPage() {
   return (
@@ -17,6 +18,12 @@ export default function TestimonialsPage() {
         />
 
         <div className="wrap max-w-4xl">
+          {/* headline student results (from the testimonials data) */}
+          <div className="grid gap-3 sm:grid-cols-2 mb-6">
+            {testimonials.map(t => (
+              <ChipStat key={t.name} value={t.result.split(' ')[0]} label={`${t.name} · ${t.result.split(' ').slice(1).join(' ')}`} chips={6} delay={0.3} />
+            ))}
+          </div>
           <RevealGroup className="flex flex-col gap-4">
             {testimonials.map(t => (
               <RevealItem key={t.name || t.quote.slice(0, 20)}>

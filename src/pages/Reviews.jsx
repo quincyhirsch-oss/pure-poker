@@ -5,6 +5,7 @@ import PageTransition from '../components/PageTransition'
 import PageHeader from '../components/PageHeader'
 import Reveal, { RevealGroup, RevealItem } from '../components/Reveal'
 import VideoSample from '../components/VideoSample'
+import ShineCard from '../components/fx/ShineCard'
 import { PACKS, PRICE_PER_MIN, REVIEW_EMAIL, SAMPLES, packPrice, money } from '../data/reviews'
 
 const steps = [
@@ -32,7 +33,7 @@ function SectionHead({ id, eyebrow, title, lede }) {
 function PackCard({ pack }) {
   const price = packPrice(pack.minutes)
   return (
-    <div className="card flex h-full flex-col p-7">
+    <ShineCard max={6} className="card flex h-full flex-col p-7">
       <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">Review pack</p>
       <div className="mt-4 flex items-baseline gap-2">
         <span className="grad-text text-[56px] font-bold leading-none tracking-[-0.04em]">{pack.minutes}</span>
@@ -49,7 +50,7 @@ function PackCard({ pack }) {
           <span className="btn-disabled w-full">Payment coming soon</span>
         )}
       </div>
-    </div>
+    </ShineCard>
   )
 }
 
@@ -145,14 +146,14 @@ export default function Reviews() {
           <RevealGroup className="grid gap-4 md:grid-cols-3">
             {steps.map(({ n, Icon, title, desc }) => (
               <RevealItem key={n}>
-                <div className="card h-full p-6">
+                <ShineCard max={7} className="card h-full p-6">
                   <div className="flex items-center justify-between">
                     <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal/10 text-teal"><Icon size={17} /></span>
                     <span className="font-mono text-[12px] text-ink-3">{n}</span>
                   </div>
                   <h3 className="h-card mt-5">{title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-2">{desc}</p>
-                </div>
+                </ShineCard>
               </RevealItem>
             ))}
           </RevealGroup>

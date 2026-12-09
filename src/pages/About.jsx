@@ -1,10 +1,11 @@
 import { TrendingUp, Award, Users, BookOpen } from 'lucide-react'
-import { motion } from 'framer-motion'
 import PageTransition from '../components/PageTransition'
 import PageHeader from '../components/PageHeader'
 import Reveal, { RevealGroup, RevealItem } from '../components/Reveal'
 import ResultsGraph from '../components/ResultsGraph'
 import { quincyGraphData } from '../data/graphData'
+import ChipStat from '../components/fx/ChipStat'
+import ShineCard from '../components/fx/ShineCard'
 
 export default function About() {
   return (
@@ -16,17 +17,14 @@ export default function About() {
         <div className="wrap">
 
           {/* Stats */}
-          <RevealGroup className="grid grid-cols-3 gap-3 mb-16 max-w-xl">
+          <RevealGroup className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-16 max-w-3xl">
             {[
               { value: '$150+/hr', label: 'Hourly Rate' },
               { value: '$233K+',  label: 'Lifetime Profit' },
               { value: '4 Years', label: '$0.25/$0.50 → $15/$30' },
             ].map(({ value, label }) => (
               <RevealItem key={label}>
-                <div className="rounded-xl border border-rule p-5">
-                  <div className="text-2xl font-bold text-ink tracking-tight mb-1">{value}</div>
-                  <div className="text-sm text-ink-2">{label}</div>
-                </div>
+                <ChipStat value={value} label={label} chips={6} className="h-full !p-5" />
               </RevealItem>
             ))}
           </RevealGroup>
@@ -115,10 +113,7 @@ export default function About() {
               { icon: Users,      title: 'Personalized Coaching',   desc: 'Private sessions tailored to your specific leaks, stakes, and goals.' },
             ].map(({ icon: Icon, title, desc }) => (
               <RevealItem key={title}>
-                <motion.div
-                  whileHover={{ borderColor: 'rgba(255,255,255,0.12)' }}
-                  className="flex items-start gap-4 rounded-xl border border-rule p-5 transition-colors"
-                >
+                <ShineCard max={6} className="flex h-full items-start gap-4 rounded-xl border border-rule p-5 transition-colors hover:border-white/[0.12]">
                   <div className="w-8 h-8 rounded-lg border border-rule flex items-center justify-center shrink-0">
                     <Icon size={13} className="text-teal" />
                   </div>
@@ -126,7 +121,7 @@ export default function About() {
                     <div className="font-semibold text-ink text-sm mb-1.5">{title}</div>
                     <div className="text-sm text-ink-2 leading-relaxed">{desc}</div>
                   </div>
-                </motion.div>
+                </ShineCard>
               </RevealItem>
             ))}
           </RevealGroup>
