@@ -8,9 +8,9 @@ export const PRICE_PER_MIN = 1.5
 // Preset packs. Paste a payment link (Stripe, etc.) into `paymentLink` when ready.
 // Empty link → the button shows "Payment coming soon" instead of a checkout.
 export const PACKS = [
-  { minutes: 15, paymentLink: '' },
+  { minutes: 10, paymentLink: '' },
+  { minutes: 20, paymentLink: '' },
   { minutes: 30, paymentLink: '' },
-  { minutes: 60, paymentLink: '' },
 ]
 
 // Where the submission form sends hands (opens the customer's email app,
@@ -26,7 +26,12 @@ export const REVIEW_EMAIL = ''
 //   hand: { heroLabel: 'Hero (UTG)', hero: ['As', '5s'], board: ['Ad', 'Ks', 'Qs'] }
 // Card codes: rank A K Q J T 9 … 2, then suit s h d c.
 export const SAMPLES = [
-  { youtubeId: '', title: '', description: '', length: '' },
+  {
+    youtubeId: '', // ← paste the ID once the unlisted upload is live
+    title: 'A5s under the gun, multiway on A-K-Q',
+    description: 'A student opens A5s UTG at $1/$3 live, bets $55 into three on A♥ K♠ Q♠ and shoves the turn. The full review: multiway sizing, triple-Broadway boards, whether a hand is worth every street, and why A5s is a bluff-catcher here.',
+    length: '25:20',
+  },
   { youtubeId: '', title: '', description: '', length: '' },
   { youtubeId: '', title: '', description: '', length: '' },
 ]
