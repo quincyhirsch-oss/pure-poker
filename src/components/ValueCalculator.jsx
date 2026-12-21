@@ -147,7 +147,7 @@ export default function ValueCalculator() {
   const paybackHours = after > 0 ? Math.ceil(SESSION_PRICE / after) : 0
 
   return (
-    <section id="math" className="scroll-mt-24 border-t border-rule/60 py-24 md:py-28">
+    <section id="math" className="scroll-mt-24 border-t border-rule/60 py-16 md:py-20">
       <div className="wrap">
         <Reveal className="mb-12 max-w-2xl">
           <p className="eyebrow-muted mb-4">The math</p>

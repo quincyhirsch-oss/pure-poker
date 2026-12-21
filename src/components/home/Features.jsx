@@ -37,7 +37,7 @@ function useTimedSteps(durations) {
 
 function FeatureRow({ id, eyebrow, title, body, quote, bullets, cta, mock, flip }) {
   return (
-    <section id={id} className="scroll-mt-24 border-t border-rule/60 py-24 md:py-32">
+    <section id={id} className="scroll-mt-24 border-t border-rule/60 py-16 md:py-20">
       <div className="wrap grid items-center gap-12 lg:gap-16 lg:grid-cols-2">
         <Reveal className={flip ? 'lg:order-2' : ''}>
           <p className="eyebrow-muted mb-4">{eyebrow}</p>

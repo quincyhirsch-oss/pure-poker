@@ -214,13 +214,13 @@ export default function LightHero() {
       <div className="wrap grid w-full items-stretch gap-10 lg:grid-cols-2 lg:gap-12">
         <div>
           <motion.h1
-            className="text-[clamp(44px,5.2vw,78px)] font-semibold leading-[0.96] tracking-[-0.05em]"
+            className="text-[clamp(44px,5.2vw,88px)] font-semibold leading-[0.96] tracking-[-0.05em]"
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}
           >
             Stop guessing.<br /><span style={{ color: GREEN }}>Start knowing why.</span>
           </motion.h1>
           <motion.p
-            className="mt-6 max-w-lg text-[18px] leading-relaxed text-[#5b5b57]"
+            className="mt-6 max-w-lg text-[18px] min-[1600px]:max-w-[600px] min-[1600px]:text-[20px] leading-relaxed text-[#5b5b57]"
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.12, ease }}
           >
             1-on-1 coaching and video hand reviews from a pro who went from $0.10/$0.25 to $50/$100 — and logged every session along the way.

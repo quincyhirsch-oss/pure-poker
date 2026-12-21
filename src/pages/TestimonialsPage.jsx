@@ -76,11 +76,13 @@ function StudentStory({ t, children }) {
       </header>
 
       <div className="px-7 py-8 md:px-10 md:py-10">
+        <div className="grid gap-7 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
         {t.highlight && (
-          <p className="mb-7 max-w-3xl text-[clamp(24px,2.6vw,32px)] font-semibold leading-[1.2] tracking-[-0.025em] text-ink">“{t.highlight}”</p>
+          <p className="max-w-3xl text-[clamp(24px,2.6vw,32px)] font-semibold leading-[1.2] tracking-[-0.025em] text-ink">“{t.highlight}”</p>
         )}
         <div className="max-w-3xl space-y-4 border-l-2 border-teal/40 pl-5 text-[16.5px] leading-[1.75] text-ink-2">
           {paragraphs(t.quote).map((para, i) => <p key={i}>{i === 0 ? '“' : ''}{para}{i === paragraphs(t.quote).length - 1 ? '”' : ''}</p>)}
+        </div>
         </div>
         {t.resultSub && <p className="mt-5 text-[13px] text-ink-3">{t.result} · {t.resultSub}</p>}
         {children}

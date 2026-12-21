@@ -31,7 +31,7 @@ export function TestimonialCard({ t, children }) {
 
 export default function Testimonials() {
   return (
-    <section id="results" className="scroll-mt-24 border-t border-rule/60 py-24 md:py-28">
+    <section id="results" className="scroll-mt-24 border-t border-rule/60 py-16 md:py-20">
       <div className="wrap">
         <Reveal className="mb-12 max-w-2xl">
           <p className="eyebrow-muted mb-4">Results</p>

@@ -30,7 +30,7 @@
   .eyebrow-muted { @apply font-mono text-[12px] font-medium uppercase text-ink-3; letter-spacing: 0.14em; }
 
   .h-display { @apply font-bold text-ink; font-size: clamp(52px, 7.2vw, 92px); line-height: 0.98; letter-spacing: -0.045em; }
-  .h-section { @apply font-bold text-ink; font-size: clamp(36px, 4.6vw, 54px); line-height: 1.04; letter-spacing: -0.04em; }
+  .h-section { @apply font-bold text-ink; font-size: clamp(36px, 4.2vw, 64px); line-height: 1.04; letter-spacing: -0.04em; }
   .h-card { @apply font-semibold text-ink text-[16.5px]; letter-spacing: -0.01em; }
   .lede { @apply text-ink-2 text-[18px] leading-[1.6]; }
 

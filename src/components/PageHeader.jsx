@@ -6,7 +6,7 @@ const ease = [0.22, 1, 0.36, 1]
 function TableOutline() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-y-0 left-6 right-6 hidden md:block md:left-10 md:right-10">
-      <svg className="absolute right-0 top-1/2 h-[290px] w-[520px] -translate-y-1/2 lg:right-6" viewBox="0 0 680 380" fill="none">
+      <svg className="absolute right-0 top-1/2 h-[290px] w-[520px] min-[1600px]:h-[330px] min-[1600px]:w-[590px] -translate-y-1/2 lg:right-6" viewBox="0 0 680 380" fill="none">
         <motion.ellipse cx="340" cy="190" rx="300" ry="150" stroke="#1f7a4f" strokeOpacity=".35" strokeWidth="2"
           initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, ease }} />
         <motion.ellipse cx="340" cy="190" rx="250" ry="110" stroke="#1f7a4f" strokeOpacity=".18" strokeWidth="1.5" strokeDasharray="4 6"

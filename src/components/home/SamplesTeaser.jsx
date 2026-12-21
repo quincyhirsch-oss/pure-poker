@@ -7,7 +7,7 @@ import { SAMPLES } from '../../data/reviews'
 // attached: sits directly under the hand-reviews section (no divider, less space above).
 export default function SamplesTeaser({ attached = false }) {
   return (
-    <section id="samples" className={`scroll-mt-24 ${attached ? 'pt-2 pb-24 md:pb-28' : 'border-t border-rule/60 py-24 md:py-28'}`}>
+    <section id="samples" className={`scroll-mt-24 ${attached ? 'pt-2 pb-16 md:pb-20' : 'border-t border-rule/60 py-16 md:py-20'}`}>
       <div className="wrap">
         <Reveal className="flex flex-wrap items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">

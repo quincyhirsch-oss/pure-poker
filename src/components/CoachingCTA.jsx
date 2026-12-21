@@ -6,7 +6,7 @@ import { CALENDLY } from './Navbar'
 // Closing call-to-action at the bottom of the home page.
 export default function CoachingCTA() {
   return (
-    <section className="border-t border-rule/60 py-28 md:py-36">
+    <section className="border-t border-rule/60 py-20 md:py-24">
       <Reveal className="wrap text-center">
         <p className="eyebrow mb-6">Pure Poker</p>
         <h2 className="h-display mx-auto max-w-3xl">Play the best poker of your life.</h2>
