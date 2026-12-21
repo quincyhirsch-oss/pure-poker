@@ -1,5 +1,5 @@
 import PageTransition from '../components/PageTransition'
-import ShaderHero from '../components/ShaderHero'
+import LightHero from '../components/home/LightHero'
 import Features from '../components/home/Features'
 import ValueCalculator from '../components/ValueCalculator'
 import SamplesTeaser from '../components/home/SamplesTeaser'
@@ -10,7 +10,7 @@ import CoachingCTA from '../components/CoachingCTA'
 export default function Home() {
   return (
     <PageTransition>
-      <ShaderHero />
+      <LightHero />
       <Features />
       <ValueCalculator />
       <SamplesTeaser />

@@ -27,7 +27,7 @@ export const REVIEW_EMAIL = ''
 // Card codes: rank A K Q J T 9 … 2, then suit s h d c.
 export const SAMPLES = [
   {
-    youtubeId: '', // ← paste the ID once the unlisted upload is live
+    youtubeId: 'I7etFpc1kXA', // https://youtu.be/I7etFpc1kXA (unlisted)
     title: 'A5s under the gun, multiway on A-K-Q',
     description: 'A student opens A5s UTG at $1/$3 live, bets $55 into three on A♥ K♠ Q♠ and shoves the turn. The full review: multiway sizing, triple-Broadway boards, whether a hand is worth every street, and why A5s is a bluff-catcher here.',
     length: '25:20',

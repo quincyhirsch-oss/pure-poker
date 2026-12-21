@@ -42,10 +42,10 @@ export default function InfiniteGrid() {
       onMouseLeave={() => { mouseX.set(-999); mouseY.set(-999) }}
     >
       <div className="absolute inset-0 opacity-[0.07]">
-        <GridPattern id={`g-base-${uid}`} offsetX={ox} offsetY={oy} stroke="#f3f4f6" />
+        <GridPattern id={`g-base-${uid}`} offsetX={ox} offsetY={oy} stroke="#141414" />
       </div>
       <motion.div className="absolute inset-0 opacity-60" style={{ maskImage: mask, WebkitMaskImage: mask }}>
-        <GridPattern id={`g-glow-${uid}`} offsetX={ox} offsetY={oy} stroke="#5fd0bb" />
+        <GridPattern id={`g-glow-${uid}`} offsetX={ox} offsetY={oy} stroke="#1f7a4f" />
       </motion.div>
       {/* fade grid into the page at the bottom */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-paper" />

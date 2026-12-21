@@ -103,8 +103,8 @@ export const modules = [
 
 export const stats = [
   { value: '$150+/hr', label: 'Avg win rate incl. rakeback (576 hrs tracked)' },
-  { value: '$233K+', label: 'Lifetime profit since Oct 2022' },
-  { value: '4 Years', label: 'From $0.10/$0.25 to $15/$30' },
+  { value: '$234K+', label: 'Lifetime profit since Oct 2022' },
+  { value: '4 Years', label: 'From $0.10/$0.25 to $50/$100' },
 ]
 
 export const testimonials = [

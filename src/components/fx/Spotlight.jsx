@@ -36,7 +36,7 @@ export function SpotlightLayers({ size = 260 }) {
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
         style={{
           opacity: 'var(--o)',
-          backgroundImage: 'radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(rgba(0,0,0,.09) 1px, transparent 1px)',
           backgroundSize: '14px 14px',
           WebkitMaskImage: `radial-gradient(circle ${Math.round(size * 0.85)}px at var(--x) var(--y), #000, transparent 75%)`,
           maskImage: `radial-gradient(circle ${Math.round(size * 0.85)}px at var(--x) var(--y), #000, transparent 75%)`,

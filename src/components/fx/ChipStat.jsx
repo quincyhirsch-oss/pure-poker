@@ -1,9 +1,10 @@
 import { prefersReducedMotion } from '../../lib/motion'
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
+import RollingNumber from './RollingNumber'
 
-// A stat that counts up while a small stack of chips drops in beside it.
-const CHIP_COLORS = ['#5fd0bb', '#6d8fe0', '#9b84d6', '#f3f4f6']
+// A stat whose digits roll into place while a small stack of chips drops in beside it.
+const CHIP_COLORS = ['#1f7a4f', '#2e8b5e', '#5a7d6b', '#141414']
 
 function Chip({ i, color, go }) {
   return (
@@ -11,7 +12,7 @@ function Chip({ i, color, go }) {
       className="absolute left-0 w-11 h-[13px] rounded-[50%]"
       style={{
         bottom: i * 6,
-        background: `repeating-linear-gradient(90deg, ${color} 0 7px, rgba(255,255,255,.85) 7px 10px)`,
+        background: `repeating-linear-gradient(90deg, ${color} 0 7px, rgba(0,0,0,.85) 7px 10px)`,
         boxShadow: 'inset 0 -3px 0 rgba(0,0,0,.35), 0 2px 4px rgba(0,0,0,.5)',
       }}
       initial={{ y: -90, opacity: 0 }}
@@ -61,7 +62,7 @@ export default function ChipStat({ value, label, chips = 7, bare = false, delay 
       </div>
       <div className="min-w-0">
         <div className={`${bare ? 'text-[28px]' : 'text-[34px]'} font-bold leading-none tracking-[-0.03em] text-ink tabular-nums whitespace-nowrap`}>
-          {m ? `${m[1]}${n.toFixed(dec)}${m[3]}` : value}
+          {go ? <RollingNumber value={value} /> : <span className="invisible">{value}</span>}
         </div>
         <div className="mt-2 text-[13px] text-ink-3 leading-snug">{label}</div>
       </div>

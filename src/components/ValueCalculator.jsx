@@ -1,6 +1,7 @@
 import { prefersReducedMotion } from '../lib/motion'
 import { useRef, useState, useEffect } from 'react'
-import { useInView } from 'framer-motion'
+import { useInView, useSpring, useMotionValueEvent } from 'framer-motion'
+import RollingNumber from './fx/RollingNumber'
 import { ArrowRight } from 'lucide-react'
 import Reveal from './Reveal'
 import { CALENDLY } from './Navbar'
@@ -11,8 +12,8 @@ const SESSION_PRICE = 150
 // ─────────────────────────────────────────────────────────────────────────────
 
 const WEEKS = 52
-const TEAL = '#5fd0bb'
-const CORAL = '#f08a6c'
+const TEAL = '#1f7a4f'
+const CORAL = '#c4453a'
 
 function money(v, { sign = true } = {}) {
   const s = '$' + Math.abs(Math.round(v)).toLocaleString('en-US')
@@ -31,7 +32,10 @@ const PAD = { left: 60, right: 78, top: 22, bottom: 34 }
 const PW = CW - PAD.left - PAD.right
 const PH = CH - PAD.top - PAD.bottom
 
-function DivergingChart({ lossEnd, winEnd, years }) {
+function DivergingChart({ lossEnd: lossTarget, winEnd: winTarget, years }) {
+  // the wedge eases between values instead of snapping when a slider moves
+  const lossEnd = useGlide(lossTarget)
+  const winEnd = useGlide(winTarget)
   const ref = useRef(null)
   const raf = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-60px' })
@@ -79,10 +83,10 @@ function DivergingChart({ lossEnd, winEnd, years }) {
             </linearGradient>
           </defs>
           <polygon points={`${x0},${yZero} ${xT},${winY} ${xT},${lossY}`} fill="url(#vc-wedge)" />
-          <line x1={x0} y1={yZero} x2={x1} y2={yZero} stroke="rgba(255,255,255,0.16)" strokeWidth="1" strokeDasharray="3 4" />
-          <text x={x0 - 8} y={yZero + 4} textAnchor="end" fill="#848a93" fontSize="11" fontFamily="'Geist Mono', ui-monospace, monospace">$0</text>
+          <line x1={x0} y1={yZero} x2={x1} y2={yZero} stroke="rgba(0,0,0,0.16)" strokeWidth="1" strokeDasharray="3 4" />
+          <text x={x0 - 8} y={yZero + 4} textAnchor="end" fill="#74746e" fontSize="11" fontFamily="inherit">$0</text>
           {ticks.map(i => (
-            <text key={i} x={x0 + (PW * i) / years} y={CH - 8} textAnchor="middle" fill="#848a93" fontSize="11" fontFamily="'Geist Mono', ui-monospace, monospace">
+            <text key={i} x={x0 + (PW * i) / years} y={CH - 8} textAnchor="middle" fill="#74746e" fontSize="11" fontFamily="inherit">
               Yr {i}
             </text>
           ))}
@@ -90,30 +94,43 @@ function DivergingChart({ lossEnd, winEnd, years }) {
           <line x1={x0} y1={yZero} x2={xT} y2={lossY} stroke={CORAL} strokeWidth="2.6" strokeLinecap="round" />
           <circle cx={xT} cy={winY} r="4.5" fill={TEAL} />
           <circle cx={xT} cy={lossY} r="4.5" fill={CORAL} />
-          <text x={xT + 11} y={winY + 4} fill={TEAL} fontSize="13" fontWeight="600" fontFamily="'Geist Mono', ui-monospace, monospace">{moneyK(winEnd)}</text>
-          <text x={xT + 11} y={lossY + 4} fill={CORAL} fontSize="13" fontWeight="600" fontFamily="'Geist Mono', ui-monospace, monospace">{moneyK(lossEnd)}</text>
+          <text x={xT + 11} y={winY + 4} fill={TEAL} fontSize="13" fontWeight="600" fontFamily="inherit">{moneyK(winEnd)}</text>
+          <text x={xT + 11} y={lossY + 4} fill={CORAL} fontSize="13" fontWeight="600" fontFamily="inherit">{moneyK(lossEnd)}</text>
         </svg>
       </div>
     </div>
   )
 }
 
+// Custom slider: filled green track up to the thumb, big soft thumb, value rolls as you drag.
 function Slider({ label, value, min, max, step, onChange, format, hint }) {
+  const pct = ((value - min) / (max - min)) * 100
   return (
     <div>
-      <div className="flex items-baseline justify-between mb-2">
-        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-3">{label}</span>
-        <span className="text-sm font-semibold text-ink tabular-nums">{format(value)}</span>
+      <div className="flex items-baseline justify-between mb-3">
+        <span className="text-[12px] font-medium uppercase tracking-[0.1em] text-ink-3">{label}</span>
+        <span className="text-[15px] font-semibold text-ink"><RollingNumber value={format(value)} duration={0.35} /></span>
       </div>
       <input
         type="range"
         min={min} max={max} step={step} value={value}
         onChange={e => onChange(Number(e.target.value))}
-        className="w-full accent-teal cursor-pointer"
+        className="pp-range w-full"
+        style={{ '--p': `${pct}%` }}
+        aria-label={label}
       />
-      {hint && <p className="text-[12px] text-ink-3 mt-1.5 leading-snug">{hint}</p>}
+      {hint && <p className="text-[12px] text-ink-3 mt-2 leading-snug">{hint}</p>}
     </div>
   )
+}
+
+// Glide a number toward its target (used so the chart eases between slider values).
+function useGlide(target) {
+  const mv = useSpring(target, { stiffness: 140, damping: 22, mass: 0.6 })
+  const [v, setV] = useState(target)
+  useEffect(() => { mv.set(target) }, [target, mv])
+  useMotionValueEvent(mv, 'change', setV)
+  return v
 }
 
 export default function ValueCalculator() {
@@ -143,9 +160,9 @@ export default function ValueCalculator() {
 
         <div className="grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-5 items-start">
           <Reveal className="card p-6 flex flex-col gap-6">
-            <Slider label="Win-rate today" value={current} min={-60} max={10} step={5} onChange={setCurrent}
+            <Slider label="Win-rate today" value={current} min={-60} max={10} step={1} onChange={setCurrent}
               format={v => `${money(v)} / hr`} hint="Where you're at now — most break-even players are quietly losing to rake." />
-            <Slider label="Win-rate you're aiming for" value={after} min={10} max={70} step={5} onChange={setAfter}
+            <Slider label="Win-rate you're aiming for" value={after} min={10} max={70} step={1} onChange={setAfter}
               format={v => `${money(v)} / hr`} hint="Your target, your number. Not a promise of what coaching will do." />
             <Slider label="Hours at the table / week" value={hours} min={5} max={40} step={1} onChange={setHours}
               format={v => `${v} hrs`} />
@@ -153,8 +170,8 @@ export default function ValueCalculator() {
               format={v => `${v} ${v === 1 ? 'year' : 'years'}`} />
             <div className="border-t border-rule pt-5">
               <div className="flex items-baseline justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-3">That's a recurring</span>
-                <span className="text-lg font-semibold text-teal tabular-nums">{money(annual, { sign: false })}<span className="text-ink-3 text-sm"> / yr</span></span>
+                <span className="text-[12px] font-medium uppercase tracking-[0.1em] text-ink-3">That's a recurring</span>
+                <span className="text-lg font-semibold text-teal"><RollingNumber value={money(annual, { sign: false })} duration={0.45} /><span className="text-ink-3 text-sm"> / yr</span></span>
               </div>
               <p className="text-[12px] text-ink-3 mt-1.5">Your yearly winnings if you hit that rate.</p>
             </div>
@@ -163,13 +180,13 @@ export default function ValueCalculator() {
           <Reveal delay={0.1} className="flex flex-col gap-4">
             <div className="card p-6">
               <p className="eyebrow mb-3">The {years}-year difference</p>
-              <p className="grad-text text-[clamp(44px,6vw,68px)] font-bold tracking-[-0.04em] leading-none tabular-nums">
-                {money(swing, { sign: false })}
+              <p className="text-teal text-[clamp(44px,6vw,68px)] font-bold tracking-[-0.04em] leading-none">
+                <RollingNumber value={money(swing, { sign: false })} duration={0.5} />
               </p>
               <p className="text-sm text-ink-2 mt-4 leading-relaxed">
-                <span className="text-coral font-semibold">{money(lossEnd)}</span> if nothing changes
+                <span className="text-coral font-semibold"><RollingNumber value={money(lossEnd)} duration={0.45} /></span> if nothing changes
                 <span className="text-ink-3"> &nbsp;→&nbsp; </span>
-                <span className="text-teal font-semibold">{money(winEnd)}</span> at your target rate
+                <span className="text-teal font-semibold"><RollingNumber value={money(winEnd)} duration={0.45} /></span> at your target rate
               </p>
             </div>
             <DivergingChart lossEnd={lossEnd} winEnd={winEnd} years={years} />

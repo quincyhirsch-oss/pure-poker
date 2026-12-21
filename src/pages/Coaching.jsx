@@ -96,7 +96,7 @@ function PackageCard({ pkg }) {
   return (
     <ShineCard max={6} disabled={pkg.comingSoon} className="h-full rounded-[14px]">
     <motion.div
-      whileHover={!pkg.comingSoon ? { borderColor: 'rgba(255,255,255,0.14)' } : {}}
+      whileHover={!pkg.comingSoon ? { borderColor: 'rgba(0,0,0,0.14)' } : {}}
       className={`relative flex flex-col rounded-[14px] border p-6 overflow-hidden transition-colors h-full ${
         pkg.featured ? 'border-teal/35 bg-teal/[0.04]' : 'border-rule'
       } ${pkg.comingSoon ? 'opacity-60' : ''}`}
@@ -134,7 +134,7 @@ function PackageCard({ pkg }) {
           rel="noopener noreferrer"
           className={`w-full rounded-full text-sm font-medium py-3 transition-colors text-center block ${
             pkg.featured
-              ? 'bg-ink hover:bg-white text-[#0d0e0f] rounded-full'
+              ? 'bg-ink hover:bg-black text-white rounded-full'
               : 'border border-rule hover:border-ink-3 text-ink hover:bg-paper-2 disabled:opacity-60 disabled:cursor-not-allowed'
           }`}
         >
@@ -145,7 +145,7 @@ function PackageCard({ pkg }) {
           disabled={pkg.comingSoon}
           className={`w-full rounded-full text-sm font-medium py-3 transition-colors ${
             pkg.featured
-              ? 'bg-ink hover:bg-white text-[#0d0e0f] rounded-full'
+              ? 'bg-ink hover:bg-black text-white rounded-full'
               : 'border border-rule hover:border-ink-3 text-ink hover:bg-paper-2 disabled:opacity-60 disabled:cursor-not-allowed'
           }`}
         >

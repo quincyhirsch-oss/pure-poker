@@ -145,7 +145,7 @@ const Bet = memo(function Bet({ amt, from, sweep }) {
         : { opacity: 1, scale: 1, ...pos.to }}
       transition={{ duration: sweep ? 0.45 : 0.3, ease }}
     >
-      <span className="h-4 w-4 rounded-full" style={{ background: 'repeating-conic-gradient(#5fd0bb 0 30deg, #f3f4f6 30deg 45deg)', boxShadow: 'inset 0 0 0 3px #5fd0bb' }} />
+      <span className="h-4 w-4 rounded-full" style={{ background: 'repeating-conic-gradient(#1f7a4f 0 30deg, #141414 30deg 45deg)', boxShadow: 'inset 0 0 0 3px #1f7a4f' }} />
       ${amt}
     </motion.div>
   )
@@ -255,12 +255,12 @@ function ReviewMock() {
           <svg key={`ring-${step}`} className="pointer-events-none absolute left-1/2 top-1/2"
             width={rx * 2 + 8} height={ry * 2 + 8}
             style={{ transform: `translate(calc(-50% + ${ringCenter}px), -50%)` }}>
-            <motion.ellipse cx={rx + 4} cy={ry + 4} rx={rx} ry={ry} fill="none" stroke="#5fd0bb" strokeWidth="2" strokeLinecap="round"
+            <motion.ellipse cx={rx + 4} cy={ry + 4} rx={rx} ry={ry} fill="none" stroke="#1f7a4f" strokeWidth="2" strokeLinecap="round"
               initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 0.9 }} transition={{ duration: 0.9, delay: 0.4, ease }} />
           </svg>
         )}
 
-        <span className="absolute bottom-4 left-4 flex h-9 w-9 items-center justify-center rounded-full bg-ink text-[#0d0e0f] shadow-lg">
+        <span className="absolute bottom-4 left-4 flex h-9 w-9 items-center justify-center rounded-full bg-ink text-white shadow-lg">
           <Play size={14} className="ml-0.5" fill="currentColor" />
         </span>
         <div className="absolute inset-x-0 bottom-0 h-1 bg-rule">

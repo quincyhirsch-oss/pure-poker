@@ -1,21 +1,14 @@
 import { motion } from 'framer-motion'
-import InfiniteGrid from './InfiniteGrid'
-import { useSpotlight, SpotlightLayers } from './fx/Spotlight'
 
 const ease = [0.22, 1, 0.36, 1]
 
-// Inner-page header: drifting grid background (mouse reveals it) + staggered title.
+// Inner-page header: plain title block that flows straight into the page content.
+// (2026-12-20: Quincy removed the moving grid, the cursor lens and the divider line,
+// and asked for the header and content to share one left edge with tighter spacing.)
 export default function PageHeader({ eyebrow, title, lede, children }) {
-  const lamp = useSpotlight()
   return (
-    <section
-      ref={lamp.ref} style={lamp.style} onMouseMove={lamp.onMouseMove} onMouseLeave={lamp.onMouseLeave}
-      className="relative overflow-hidden border-b border-rule/60 pt-40 md:pt-44 pb-16 md:pb-20"
-    >
-      <InfiniteGrid />
-      {/* lamp that follows the mouse (same as the home hero) */}
-      <SpotlightLayers size={320} />
-      <div className="wrap relative pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
+    <section className="relative pt-36 md:pt-40 pb-10 md:pb-12">
+      <div className="wrap">
         {eyebrow && (
           <motion.p className="eyebrow mb-5" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1, ease }}>
             {eyebrow}
