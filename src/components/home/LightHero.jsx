@@ -159,7 +159,8 @@ function Quote({ q, i }) {
   )
 }
 
-export default function LightHero() {
+// Blended-background hero (tried 2026-12-21; Quincy went back to the card version). Not used.
+export function LightHeroBlended() {
   return (
     <section className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 text-[#141414]">
       <BackgroundGraph />
@@ -206,20 +207,28 @@ export default function LightHero() {
   )
 }
 
-// Previous hero (graph in a card on the right, quotes under the buttons) — shown at /mock/hero
-// next to the new one so Quincy can compare. Same copy as the new version.
-export function LightHeroOld() {
+// Home hero — graph in a card on the right, quotes under the buttons (Quincy re-picked this 2026-12-21).
+export default function LightHero() {
   return (
     <section className="relative flex min-h-[100svh] items-center pb-16 pt-28 text-[#141414]">
       <div className="wrap grid w-full items-stretch gap-10 lg:grid-cols-2 lg:gap-12">
         <div>
-          <h1 className="text-[clamp(44px,5.2vw,78px)] font-semibold leading-[0.96] tracking-[-0.05em]">
+          <motion.h1
+            className="text-[clamp(44px,5.2vw,78px)] font-semibold leading-[0.96] tracking-[-0.05em]"
+            initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}
+          >
             Stop guessing.<br /><span style={{ color: GREEN }}>Start knowing why.</span>
-          </h1>
-          <p className="mt-6 max-w-lg text-[18px] leading-relaxed text-[#5b5b57]">
+          </motion.h1>
+          <motion.p
+            className="mt-6 max-w-lg text-[18px] leading-relaxed text-[#5b5b57]"
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.12, ease }}
+          >
             1-on-1 coaching and video hand reviews from a pro who went from $0.10/$0.25 to $50/$100 — and logged every session along the way.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          </motion.p>
+          <motion.div
+            className="mt-8 flex flex-wrap gap-3"
+            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.22, ease }}
+          >
             <a href={CALENDLY} target="_blank" rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 rounded-full bg-[#141414] px-6 py-3.5 text-[15px] font-medium text-white transition-transform hover:-translate-y-0.5">
               Book coaching <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
@@ -228,7 +237,7 @@ export function LightHeroOld() {
               className="inline-flex items-center gap-2 rounded-full border border-[#d8d6cf] bg-white px-6 py-3.5 text-[15px] font-medium transition-colors hover:border-[#141414]/40">
               <Play size={13} fill="currentColor" /> Watch a hand review
             </Link>
-          </div>
+          </motion.div>
           <div className="mt-9 grid gap-3">
             {QUOTES.map((q, i) => <Quote key={q.initial} q={q} i={i} />)}
           </div>
@@ -236,7 +245,9 @@ export function LightHeroOld() {
             Real students. Individual results vary. <Link to="/testimonials" className="underline underline-offset-2 hover:text-[#141414]">See their graphs</Link>
           </p>
         </div>
-        <div className="flex flex-col"><GraphCard /></div>
+        <motion.div className="flex flex-col" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.15, ease }}>
+          <GraphCard />
+        </motion.div>
       </div>
     </section>
   )
