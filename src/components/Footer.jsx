@@ -2,6 +2,16 @@ import { Link } from 'react-router-dom'
 import { Logo, CALENDLY } from './Navbar'
 import { MIN_AGE } from '../data/legal'
 
+export const INSTAGRAM = 'https://www.instagram.com/pure_poker'
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+    </svg>
+  )
+}
+
 const cols = [
   {
     title: 'Get better',
@@ -28,9 +38,15 @@ export default function Footer() {
           <p className="mt-4 max-w-xs text-sm text-ink-3 leading-relaxed">
             Private coaching and async hand reviews from a high-stakes pro.
           </p>
-          <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-6 !py-2">
-            Book coaching
-          </a>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn-ghost !py-2">
+              Book coaching
+            </a>
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="Pure Poker on Instagram"
+              className="inline-flex items-center gap-2 rounded-full border border-rule px-4 py-2 text-sm text-ink-2 transition-colors hover:border-ink-3 hover:text-ink">
+              <InstagramIcon /> @pure_poker
+            </a>
+          </div>
         </div>
         {cols.map(col => (
           <div key={col.title}>
