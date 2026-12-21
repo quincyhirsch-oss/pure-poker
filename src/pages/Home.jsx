@@ -3,19 +3,20 @@ import LightHero from '../components/home/LightHero'
 import Features from '../components/home/Features'
 import ValueCalculator from '../components/ValueCalculator'
 import SamplesTeaser from '../components/home/SamplesTeaser'
-import ResultsSection from '../components/home/ResultsSection'
 import Testimonials from '../components/Testimonials'
 import CoachingCTA from '../components/CoachingCTA'
 
+// Order (2026-12-21): hook → main offer → proof → why it's worth it → second offer + its
+// samples → final ask. Quincy's results graph lives in the hero only (no second copy).
 export default function Home() {
   return (
     <PageTransition>
       <LightHero />
-      <Features />
-      <ValueCalculator />
-      <SamplesTeaser />
-      <ResultsSection />
+      <Features only="coaching" />
       <Testimonials />
+      <ValueCalculator />
+      <Features only="reviews" />
+      <SamplesTeaser attached />
       <CoachingCTA />
     </PageTransition>
   )

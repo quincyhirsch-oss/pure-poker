@@ -371,11 +371,12 @@ function CoachingMock() {
   )
 }
 
-export default function Features() {
+// only: 'coaching' | 'reviews' to render just one row (the home page places them apart).
+export default function Features({ only }) {
   const cheapest = PACKS[0]
   return (
     <>
-      <FeatureRow
+      {only !== 'reviews' && <FeatureRow
         id="coaching"
         eyebrow="1-on-1 coaching"
         title={<>Want to move faster?<br />Work directly with me.</>}
@@ -398,9 +399,9 @@ export default function Features() {
           </div>
         }
         mock={<CoachingMock />}
-      />
+      />}
 
-      <FeatureRow
+      {only !== 'coaching' && <FeatureRow
         id="reviews"
         flip
         eyebrow={`Hand reviews · ${money(PRICE_PER_MIN)} / min`}
@@ -418,7 +419,7 @@ export default function Features() {
           </div>
         }
         mock={<ReviewMock />}
-      />
+      />}
     </>
   )
 }
