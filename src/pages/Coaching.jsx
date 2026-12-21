@@ -1,4 +1,5 @@
-import { Check, Calendar, MessageSquare, Video, TrendingUp } from 'lucide-react'
+import { Check, Calendar, MessageSquare, Video, TrendingUp, Plus } from 'lucide-react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import PageTransition from '../components/PageTransition'
 import PageHeader from '../components/PageHeader'
@@ -12,7 +13,7 @@ const packages = [
     price: 'TBD',
     per: 'per hour',
     description: 'Single session for targeted review of hands, spots, or concepts.',
-    features: ['Hand history review', 'Spot-specific analysis', 'Q&A on any topic', 'Session recording'],
+    features: ['Hand history review', 'Spot-specific analysis', 'Q&A on any topic', 'Recording, transcript + notes after every session'],
     cta: 'Book a Session',
     href: 'https://calendly.com/purepoker',
     featured: false,
@@ -86,9 +87,46 @@ export default function Coaching() {
               </RevealItem>
             ))}
           </RevealGroup>
+
+          {/* FAQ — answers are Quincy's own words (2026-12-21) */}
+          <Reveal className="mt-20 mb-8">
+            <h2 className="text-xl font-bold tracking-tight text-ink">Questions</h2>
+          </Reveal>
+          <Reveal>
+            <div className="card !bg-paper-2 divide-y divide-rule">
+              {FAQ.map((f) => <FaqRow key={f.q} {...f} />)}
+            </div>
+          </Reveal>
         </div>
       </div>
     </PageTransition>
+  )
+}
+
+const FAQ = [
+  { q: 'What stakes do you coach?', a: 'All stakes up to $10/$20.' },
+  { q: 'Online or live?', a: 'Both. I coach online and live players.' },
+  { q: 'How do sessions run?', a: 'Sessions are on Google Meet. Each one is recorded, and you get the recording, a transcript and notes from the session in your own folder.' },
+  { q: 'How does scheduling work?', a: 'Scheduling is flexible. Book a time that works for you through Calendly.' },
+]
+
+function FaqRow({ q, a }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div>
+      <button onClick={() => setOpen(!open)} aria-expanded={open}
+        className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left">
+        <span className="font-semibold text-ink">{q}</span>
+        <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ type: 'spring', stiffness: 400, damping: 28 }}
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-rule text-ink-2">
+          <Plus size={14} />
+        </motion.span>
+      </button>
+      <motion.div initial={false} animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
+        <p className="px-6 pb-5 -mt-1 max-w-2xl text-ink-2 leading-relaxed">{a}</p>
+      </motion.div>
+    </div>
   )
 }
 
@@ -98,7 +136,7 @@ function PackageCard({ pkg }) {
     <motion.div
       whileHover={!pkg.comingSoon ? { borderColor: 'rgba(0,0,0,0.14)' } : {}}
       className={`relative flex flex-col rounded-[14px] border p-6 overflow-hidden transition-colors h-full ${
-        pkg.featured ? 'border-teal/35 bg-teal/[0.04]' : 'border-rule'
+        pkg.featured ? 'border-teal/35 bg-[#f3f8f4]' : 'border-rule bg-white/80'
       } ${pkg.comingSoon ? 'opacity-60' : ''}`}
     >
       {pkg.featured && (

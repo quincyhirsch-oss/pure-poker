@@ -111,7 +111,8 @@ export const testimonials = [
   {
     name: 'Lorenzo Peters',
     result: '$50K+ profit in one year',
-    stakes: '10NL → 100NL',
+    stakes: '10NL → 500NL',
+    highlight: 'Working with Quincy completely changed how I approach poker.',
     quote: "Working with Quincy completely changed how I approach poker. When I first reached out, I was basically breakeven at 10NL and 20NL — grinding every day but stuck in the same spot. Quincy helped me tear everything down and rebuild my game piece by piece. We worked on preflop structure, a systematic approach to postflop gameplay, hand reading, pulling heuristics from solvers, and how to actually think through spots and interpret solver outputs rather than memorizing them. Within a few months, I was playing 1/2 and winning around 15bb/100. What surprised me most was how simple and repeatable his system is once you really get it. It just clicks. About a year later, I've cleared over $50K in profit, but honestly the best part is finally feeling confident and calm at the tables.",
   },
   {
@@ -119,6 +120,7 @@ export const testimonials = [
     result: '$17K best month ever',
     resultSub: '2 months into coaching',
     stakes: '2/5 · Encore Boston Harbor',
+    highlight: 'One session with him changed my game overnight.',
     quote: "When I first met Coach-Q, I had been having success at the low stakes cash tables and wanted to move up to the bigger games. I started off “okay”, then quickly hit a down swing. Not wanting to give up so easily. I gave Coach-Q a call. One session with him changed my game overnight. He gave me a foundation to use that allowed me free my mind up and focus on more of what was going on at the table around me. Less thinking about bet sizing, when to continue, when not to… which then helped to understand the next level of poker. Later streets, ranges, hand reading and, most importantly, the reasons behind our actions. Why we do what we do. Before I met with Coach-Q, I considered myself a decent player. Looking back, I can see a lot of mistakes I was lucky to get away with, at the time. Since meeting with Coach-Q I went from my best sessions being between +1.5-2.5K, to having sessions at +5K-9.7K. He is particularly easy to work with, and passionate about the game.",
   },
 ]

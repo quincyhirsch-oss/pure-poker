@@ -5,8 +5,8 @@ const ease = [0.22, 1, 0.36, 1]
 // Line drawing of a 9-seat poker table that draws itself in behind the header (option E, picked 2026-12-21).
 function TableOutline() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
-      <svg className="absolute right-[-60px] top-[calc(50%+40px)] h-[290px] w-[520px] -translate-y-1/2 lg:right-[4%]" viewBox="0 0 680 380" fill="none">
+    <div aria-hidden className="pointer-events-none absolute inset-y-0 left-6 right-6 hidden md:block md:left-10 md:right-10">
+      <svg className="absolute right-0 top-1/2 h-[290px] w-[520px] -translate-y-1/2 lg:right-6" viewBox="0 0 680 380" fill="none">
         <motion.ellipse cx="340" cy="190" rx="300" ry="150" stroke="#1f7a4f" strokeOpacity=".35" strokeWidth="2"
           initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, ease }} />
         <motion.ellipse cx="340" cy="190" rx="250" ry="110" stroke="#1f7a4f" strokeOpacity=".18" strokeWidth="1.5" strokeDasharray="4 6"
@@ -22,7 +22,6 @@ function TableOutline() {
           )
         })}
       </svg>
-      <div className="absolute inset-y-0 left-0 w-[60%] bg-gradient-to-r from-paper via-paper/85 to-transparent" />
     </div>
   )
 }
@@ -33,8 +32,10 @@ function TableOutline() {
 export default function PageHeader({ eyebrow, title, lede, children }) {
   return (
     <section className="relative overflow-hidden pt-36 md:pt-40 pb-10 md:pb-12">
-      <TableOutline />
       <div className="wrap relative">
+        {/* the table sits inside the content width, so on wide screens it stays next to the title */}
+        <TableOutline />
+        <div className="relative">
         {eyebrow && (
           <motion.p className="eyebrow mb-5" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1, ease }}>
             {eyebrow}
@@ -53,6 +54,7 @@ export default function PageHeader({ eyebrow, title, lede, children }) {
             {children}
           </motion.div>
         )}
+        </div>
       </div>
     </section>
   )

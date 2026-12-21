@@ -380,7 +380,7 @@ export default function Features({ only }) {
         id="coaching"
         eyebrow="1-on-1 coaching"
         title={<>Want to move faster?<br />Work directly with me.</>}
-        body="Private sessions built around your game, your leaks and your goals. We review hands, build your ranges and develop the mental edge to back it up."
+        body="Private sessions built around your game, your leaks and your goals. We start with a fundamental baseline strategy, so you understand the most common spots you'll face. Then we get more specific: diving into your live play sessions and more."
         quote={{
           label: 'My philosophy',
           // Quincy's own words, from the About page

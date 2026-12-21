@@ -3,7 +3,6 @@ import PageTransition from '../components/PageTransition'
 import PageHeader from '../components/PageHeader'
 import { RevealGroup, RevealItem } from '../components/Reveal'
 import ResultsGraph from '../components/ResultsGraph'
-import { TestimonialCard } from '../components/Testimonials'
 import { lorenzographData, lorenzoXLabel } from '../data/graphData'
 import ChipStat from '../components/fx/ChipStat'
 import LorenzoRecent from '../components/LorenzoRecent'
@@ -50,6 +49,46 @@ function LorenzoOriginal() {
   )
 }
 
+// Splits a long quote into short paragraphs (every 3 sentences) so it reads easily. Words are unchanged.
+function paragraphs(text) {
+  const sentences = text.match(/[^.!?…]+[.!?…]+["”]?\s*|[^.!?…]+$/g) || [text]
+  const out = []
+  for (let i = 0; i < sentences.length; i += 3) out.push(sentences.slice(i, i + 3).join('').trim())
+  return out
+}
+
+// One student = one clearly bordered block: who + result up top, their headline line, then the full story.
+function StudentStory({ t, children }) {
+  const initials = t.name.split(' ').map(n => n[0]).join('')
+  return (
+    <article className="overflow-hidden rounded-[18px] border border-ink/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,.04),0_24px_60px_-34px_rgba(0,0,0,.28)]">
+      <header className="flex flex-wrap items-center justify-between gap-5 border-b border-rule bg-paper/60 px-7 py-5 md:px-10">
+        <div className="flex items-center gap-4">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-sm font-bold text-white">{initials}</span>
+          <div>
+            <p className="text-[17px] font-semibold text-ink">{t.name}</p>
+            <p className="mt-0.5 text-[15px] font-semibold text-teal">{t.stakes}</p>
+          </div>
+        </div>
+        <div className="rounded-full border border-teal/25 bg-teal/[0.07] px-4 py-2 text-right">
+          <p className="text-[15px] font-semibold text-teal">{t.result}</p>
+        </div>
+      </header>
+
+      <div className="px-7 py-8 md:px-10 md:py-10">
+        {t.highlight && (
+          <p className="mb-7 max-w-3xl text-[clamp(24px,2.6vw,32px)] font-semibold leading-[1.2] tracking-[-0.025em] text-ink">“{t.highlight}”</p>
+        )}
+        <div className="max-w-3xl space-y-4 border-l-2 border-teal/40 pl-5 text-[16.5px] leading-[1.75] text-ink-2">
+          {paragraphs(t.quote).map((para, i) => <p key={i}>{i === 0 ? '“' : ''}{para}{i === paragraphs(t.quote).length - 1 ? '”' : ''}</p>)}
+        </div>
+        {t.resultSub && <p className="mt-5 text-[13px] text-ink-3">{t.result} · {t.resultSub}</p>}
+        {children}
+      </div>
+    </article>
+  )
+}
+
 export default function TestimonialsPage() {
   return (
     <PageTransition>
@@ -68,13 +107,13 @@ export default function TestimonialsPage() {
             ))}
           </div>
 
-          <RevealGroup className="flex flex-col gap-6">
+          <RevealGroup className="flex flex-col gap-10">
             {testimonials.map(t => (
               <RevealItem key={t.name || t.quote.slice(0, 20)}>
-                <TestimonialCard t={t}>
+                <StudentStory t={t}>
                   {t.name === 'Lorenzo Peters' && lorenzographData.length > 0 && <LorenzoOriginal />}
                   {t.name === 'Lorenzo Peters' && <LorenzoRecent />}
-                </TestimonialCard>
+                </StudentStory>
               </RevealItem>
             ))}
 

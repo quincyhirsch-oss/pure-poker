@@ -16,8 +16,9 @@ const monthLabel = x => { const m = 9 + Math.floor(x); return `${MONTHS[m % 12]}
 
 // Real testimonials (verbatim lines from src/data/curriculum.js).
 const QUOTES = [
-  { initial: 'S', quote: 'One session with him changed my game overnight.', who: 'Scott · 2/5, Encore Boston Harbor', result: '$17K best month' },
-  { initial: 'LP', quote: 'Working with Quincy completely changed how I approach poker.', who: 'Lorenzo Peters · 10NL → 100NL', result: '$50K+ in one year' },
+  // `more` = the next lines of their own testimonial, word for word (… marks skipped text).
+  { initial: 'S', quote: 'One session with him changed my game overnight.', more: 'He gave me a foundation to use that allowed me free my mind up and focus on more of what was going on at the table around me. … I went from my best sessions being between +1.5-2.5K, to having sessions at +5K-9.7K.', who: 'Scott · 2/5, Encore Boston Harbor', result: '$17K best month' },
+  { initial: 'LP', quote: 'Working with Quincy completely changed how I approach poker.', more: 'When I first reached out, I was basically breakeven at 10NL and 20NL — grinding every day but stuck in the same spot. … Within a few months, I was playing 1/2 and winning around 15bb/100.', who: 'Lorenzo Peters · 10NL → 500NL', result: '$50K+ in one year' },
 ]
 
 // Curve in 0..100 × 0..100 space so the graph can stretch to any card size.
@@ -91,15 +92,65 @@ function GraphCard() {
   )
 }
 
+// 2026-12-21: Quincy's graph as a soft BACKGROUND behind the whole hero (v2: blended in —
+// faint line, no markers, fades out toward the top and the left). No floating cards over it;
+// the numbers sit in a plain row under the buttons, the quotes in the right column.
+// (GraphCard above is the earlier card version, kept so it's easy to switch back.)
+function BackgroundGraph() {
+  const { d } = curve()
+  const fade = 'linear-gradient(90deg, rgb(0 0 0 / .15) 0%, rgb(0 0 0 / .5) 45%, black 80%)'
+  const fadeUp = 'linear-gradient(0deg, black 30%, rgb(0 0 0 / .4) 75%, transparent 100%)'
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 top-[10%]"
+      style={{ WebkitMaskImage: fadeUp, maskImage: fadeUp }}>
+      <div className="absolute inset-0 opacity-[0.55]" style={{ WebkitMaskImage: fade, maskImage: fade }}>
+        <motion.div className="absolute inset-0"
+          initial={{ clipPath: 'inset(-10% 100% -10% 0)' }} animate={{ clipPath: 'inset(-10% 0% -10% 0)' }}
+          transition={{ duration: 3, delay: 0.2, ease }}>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
+            <defs>
+              <linearGradient id="heroBgFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={GREEN} stopOpacity=".2" /><stop offset="1" stopColor={GREEN} stopOpacity="0" /></linearGradient>
+            </defs>
+            <path d={`${d} L99,100 L1,100 Z`} fill="url(#heroBgFill)" />
+            <path d={d} fill="none" stroke={GREEN} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          </svg>
+        </motion.div>
+      </div>
+    </div>
+  )
+}
+
+// Lifetime profit + stats as one plain row (no cards).
+function StatRow() {
+  const total = quincyGraphData[quincyGraphData.length - 1][1]
+  const items = [[fmt(total), "lifetime profit · Oct '22 – now"], ['$150+/hr', 'win rate incl. rakeback'], ['4 years', 'of logged play'], ['$50/$100', 'top stakes']]
+  return (
+    <motion.div className="mt-10 flex flex-wrap gap-x-8 gap-y-5 border-t border-[#141414]/10 pt-6"
+      initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.32, ease }}>
+      {items.map(([v, l], i) => (
+        <div key={l}>
+          <p className={`font-semibold tracking-[-0.03em] text-[#141414] ${i === 0 ? 'text-[30px] sm:text-[34px]' : 'text-[20px] sm:text-[22px] pt-2 sm:pt-2.5'}`}>
+            <RollingNumber value={v} delay={0.4 + i * 0.08} />
+          </p>
+          <p className="text-[12px] text-[#7a7a74]">{l}</p>
+        </div>
+      ))}
+    </motion.div>
+  )
+}
+
 function Quote({ q, i }) {
   return (
     <motion.div
-      className="flex items-start gap-3 rounded-2xl border border-[#e4e2db] bg-white/70 p-4"
+      className="flex items-start gap-3 rounded-2xl border border-[#e4e2db] bg-white/90 p-5 shadow-[0_18px_40px_-28px_rgba(0,0,0,.25)] backdrop-blur-sm"
       initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.45 + i * 0.12, ease }}
     >
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#141414] text-[11px] font-semibold text-white">{q.initial}</span>
       <div className="min-w-0">
-        <p className="text-[15px] leading-snug">“{q.quote}”</p>
+        <p className="text-[15px] leading-snug">
+          <span className="font-medium">“{q.quote}</span>
+          {q.more ? <span className="text-[#5c5c57]"> {q.more}”</span> : '”'}
+        </p>
         <p className="mt-1.5 text-[12px] text-[#8a8a84]">
           {q.who} · <span className="font-semibold" style={{ color: GREEN }}><RollingNumber value={q.result} delay={0.5 + i * 0.12} /></span>
         </p>
@@ -110,10 +161,9 @@ function Quote({ q, i }) {
 
 export default function LightHero() {
   return (
-    // Section fills the screen and centers the row; the row itself is only as tall as the
-    // text column, and the graph card stretches to exactly that height.
-    <section className="relative flex min-h-[100svh] items-center bg-[#f6f5f1] pb-16 pt-28 text-[#141414]">
-      <div className="wrap grid w-full items-stretch gap-10 lg:grid-cols-2 lg:gap-12">
+    <section className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 text-[#141414]">
+      <BackgroundGraph />
+      <div className="wrap relative grid w-full items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>
           <motion.h1
             className="text-[clamp(44px,5.2vw,78px)] font-semibold leading-[0.96] tracking-[-0.05em]"
@@ -125,7 +175,7 @@ export default function LightHero() {
             className="mt-6 max-w-lg text-[18px] leading-relaxed text-[#5b5b57]"
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.12, ease }}
           >
-            1-on-1 coaching and video hand reviews from a pro who went from $0.10/$0.25 to $50/$100 — and logged every session on the way.
+            1-on-1 coaching and video hand reviews from a pro who went from $0.10/$0.25 to $50/$100 — and logged every session along the way.
           </motion.p>
           <motion.div
             className="mt-8 flex flex-wrap gap-3"
@@ -140,7 +190,45 @@ export default function LightHero() {
               <Play size={13} fill="currentColor" /> Watch a hand review
             </Link>
           </motion.div>
+          <StatRow />
+        </div>
 
+        <div>
+          <div className="grid gap-3">
+            {QUOTES.map((q, i) => <Quote key={q.initial} q={q} i={i} />)}
+          </div>
+          <p className="mt-3 text-[11px] text-[#8a8a84]">
+            Real students. Individual results vary. <Link to="/testimonials" className="underline underline-offset-2 hover:text-[#141414]">See their graphs</Link>
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// Previous hero (graph in a card on the right, quotes under the buttons) — shown at /mock/hero
+// next to the new one so Quincy can compare. Same copy as the new version.
+export function LightHeroOld() {
+  return (
+    <section className="relative flex min-h-[100svh] items-center pb-16 pt-28 text-[#141414]">
+      <div className="wrap grid w-full items-stretch gap-10 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <h1 className="text-[clamp(44px,5.2vw,78px)] font-semibold leading-[0.96] tracking-[-0.05em]">
+            Stop guessing.<br /><span style={{ color: GREEN }}>Start knowing why.</span>
+          </h1>
+          <p className="mt-6 max-w-lg text-[18px] leading-relaxed text-[#5b5b57]">
+            1-on-1 coaching and video hand reviews from a pro who went from $0.10/$0.25 to $50/$100 — and logged every session along the way.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#141414] px-6 py-3.5 text-[15px] font-medium text-white transition-transform hover:-translate-y-0.5">
+              Book coaching <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <Link to="/reviews#samples"
+              className="inline-flex items-center gap-2 rounded-full border border-[#d8d6cf] bg-white px-6 py-3.5 text-[15px] font-medium transition-colors hover:border-[#141414]/40">
+              <Play size={13} fill="currentColor" /> Watch a hand review
+            </Link>
+          </div>
           <div className="mt-9 grid gap-3">
             {QUOTES.map((q, i) => <Quote key={q.initial} q={q} i={i} />)}
           </div>
@@ -148,10 +236,7 @@ export default function LightHero() {
             Real students. Individual results vary. <Link to="/testimonials" className="underline underline-offset-2 hover:text-[#141414]">See their graphs</Link>
           </p>
         </div>
-
-        <motion.div className="flex flex-col" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.15, ease }}>
-          <GraphCard />
-        </motion.div>
+        <div className="flex flex-col"><GraphCard /></div>
       </div>
     </section>
   )

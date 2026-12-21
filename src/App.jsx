@@ -11,6 +11,7 @@ import TestimonialsPage from './pages/TestimonialsPage'
 import Reviews from './pages/Reviews'
 import Lab from './pages/Lab'
 import Legal from './pages/Legal'
+import HeroCompare from './pages/HeroCompare'
 
 // Scroll to top on page change (hash links handle their own scrolling).
 function ScrollToTop() {
@@ -33,6 +34,7 @@ function AnimatedRoutes() {
         <Route path="/legal"         element={<Legal />} />
         {/* effects lab: temporary, not in the nav */}
         <Route path="/lab"           element={<Lab />} />
+        <Route path="/mock/hero"     element={<HeroCompare />} />
         {/* old links (e.g. /tracker) land on the home page */}
         <Route path="*"              element={<Navigate to="/" replace />} />
       </Routes>

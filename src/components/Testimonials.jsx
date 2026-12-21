@@ -9,7 +9,7 @@ export function TestimonialCard({ t, children }) {
   const initials = t.name ? t.name.split(' ').map(n => n[0]).join('') : 'CS'
   return (
     <div className="card flex h-full flex-col p-7 md:p-9">
-      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-teal mb-5">{t.stakes}</p>
+      <p className="mb-5 self-start rounded-full border border-teal/25 bg-teal/[0.07] px-3.5 py-1.5 text-[15px] font-semibold text-teal">{t.stakes}</p>
       <blockquote className="text-[17px] leading-[1.7] text-ink-2">“{t.quote}”</blockquote>
       {children}
       <div className="mt-auto pt-8" />

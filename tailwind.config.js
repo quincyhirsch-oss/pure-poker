@@ -22,7 +22,7 @@ export default {
         display: ['"Inter Tight"', 'Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['"Geist Mono"', 'ui-monospace', '"Cascadia Mono"', 'Consolas', 'monospace'],
       },
-      maxWidth: { wrap: '1160px' },
+      maxWidth: { wrap: '1320px' },
       keyframes: {
         drift: {
           '0%, 100%': { transform: 'translate3d(0,0,0) scale(1)' },
