@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 
 export const CALENDLY = 'https://calendly.com/purepoker'
+// Free 20-30 min consult = the "30 Minute Meeting" event on Quincy's Calendly.
+export const CONSULT = 'https://calendly.com/purepoker/30min'
 
 const links = [
   { label: 'Home', to: '/' },

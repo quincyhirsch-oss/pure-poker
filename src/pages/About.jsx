@@ -72,7 +72,7 @@ export default function About() {
             </Reveal>
             <RevealGroup className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
               {[
-                { value: '$150+/hr', label: 'Hourly Rate' },
+                { value: '$150+/hr', label: 'Win rate incl. rakeback' },
                 { value: '$234K+', label: 'Lifetime Profit' },
                 { value: '4 Years', label: '$0.25/$0.50 → $50/$100' },
               ].map(({ value, label }) => (

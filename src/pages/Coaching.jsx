@@ -1,8 +1,9 @@
-import { Check, Calendar, MessageSquare, Video, TrendingUp, Plus } from 'lucide-react'
+import { ArrowRight, Check, Calendar, MessageSquare, Video, TrendingUp, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import PageTransition from '../components/PageTransition'
 import PageHeader from '../components/PageHeader'
+import { CONSULT } from '../components/Navbar'
 import Reveal, { RevealGroup, RevealItem } from '../components/Reveal'
 import ShineCard from '../components/fx/ShineCard'
 
@@ -10,10 +11,10 @@ const packages = [
   {
     id: 'hourly',
     name: 'Hourly Session',
-    price: 'TBD',
-    per: 'per hour',
-    description: 'Single session for targeted review of hands, spots, or concepts.',
-    features: ['Hand history review', 'Spot-specific analysis', 'Q&A on any topic', 'Recording, transcript + notes after every session'],
+    price: '$150',
+    per: 'per hour, billed by the minute',
+    description: 'Targeted review of hands, spots, or concepts. Sessions run as long as you need.',
+    features: ['Flexible session length', 'Hand history review', 'Spot-specific analysis', 'Q&A on any topic', 'Recording, transcript + notes after every session'],
     cta: 'Book a Session',
     href: 'https://calendly.com/purepoker',
     featured: false,
@@ -55,6 +56,19 @@ export default function Coaching() {
 
         <div className="wrap">
 
+          {/* Free consult */}
+          <Reveal className="mb-3">
+            <div className="flex flex-col gap-5 rounded-[14px] bg-ink p-6 text-white sm:flex-row sm:items-center sm:justify-between md:px-8 md:py-7">
+              <div>
+                <h2 className="text-[22px] font-semibold tracking-[-0.02em] md:text-[26px]">Not sure yet? Start with a free consult.</h2>
+                <p className="mt-1.5 text-[15px] text-white/75">A 20–30 minute call to talk about your game and your goals. No commitment.</p>
+              </div>
+              <a href={CONSULT} target="_blank" rel="noopener noreferrer" className="btn shrink-0 self-start bg-white text-ink hover:bg-paper-3 sm:self-auto">
+                Book a free consult <ArrowRight size={15} />
+              </a>
+            </div>
+          </Reveal>
+
           {/* Packages */}
           <RevealGroup className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-20">
             {packages.map((pkg) => (
@@ -70,7 +84,7 @@ export default function Coaching() {
           </Reveal>
           <RevealGroup className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              { step: '01', icon: MessageSquare, label: 'Apply',    desc: 'Short form about your game and goals.' },
+              { step: '01', icon: MessageSquare, label: 'Free consult', desc: 'A 20–30 minute call about your game and goals.' },
               { step: '02', icon: Calendar,      label: 'Schedule', desc: 'Book your first session at a time that works.' },
               { step: '03', icon: Video,         label: 'Session',  desc: 'Review hands, build your roadmap, get to work.' },
               { step: '04', icon: TrendingUp,    label: 'Improve',  desc: 'Apply the plan, track results, move up stakes.' },
@@ -104,9 +118,11 @@ export default function Coaching() {
 }
 
 const FAQ = [
+  { q: 'Can I talk to you before I book?', a: 'Yes. Book a free 20–30 minute consult and we can talk about your game and your goals first.' },
   { q: 'What stakes do you coach?', a: 'All stakes up to $10/$20.' },
   { q: 'Online or live?', a: 'Both. I coach online and live players.' },
   { q: 'How do sessions run?', a: 'Sessions are on Google Meet. Each one is recorded, and you get the recording, a transcript and notes from the session in your own folder.' },
+  { q: 'How much does it cost, and how long are sessions?', a: 'Session length is flexible. The rate is $150 an hour, billed by the minute, so you only pay for the time we use. A 40-minute session is $100, and 90 minutes is $225.' },
   { q: 'How does scheduling work?', a: 'Scheduling is flexible. Book a time that works for you through Calendly.' },
 ]
 

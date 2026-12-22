@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, Play } from 'lucide-react'
 import { quincyGraphData } from '../../data/graphData'
-import { CALENDLY } from '../Navbar'
+import { CALENDLY, CONSULT } from '../Navbar'
 import RollingNumber from '../fx/RollingNumber'
 
 // Home hero, "style A · light" (picked 2026-12-20): off-white, green accent,
@@ -229,16 +229,17 @@ export default function LightHero() {
             className="mt-8 flex flex-wrap gap-3"
             initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.22, ease }}
           >
-            <a href={CALENDLY} target="_blank" rel="noopener noreferrer"
+            <a href={CONSULT} target="_blank" rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 rounded-full bg-[#141414] px-6 py-3.5 text-[15px] font-medium text-white transition-transform hover:-translate-y-0.5">
-              Book coaching <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+              Book a free consult <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
             </a>
             <Link to="/reviews#samples"
               className="inline-flex items-center gap-2 rounded-full border border-[#d8d6cf] bg-white px-6 py-3.5 text-[15px] font-medium transition-colors hover:border-[#141414]/40">
               <Play size={13} fill="currentColor" /> Watch a hand review
             </Link>
           </motion.div>
-          <div className="mt-9 grid gap-3">
+          <p className="mt-3.5 text-[13px] text-[#74746e]">Free 20–30 minute call about your game. No commitment.</p>
+          <div className="mt-8 grid gap-3">
             {QUOTES.map((q, i) => <Quote key={q.initial} q={q} i={i} />)}
           </div>
           <p className="mt-3 text-[11px] text-[#a8a8a2]">

@@ -7,7 +7,7 @@ import Reveal from './Reveal'
 import { CALENDLY } from './Navbar'
 
 // ─────────────────────────────────────────────────────────────────────────────
-// PLACEHOLDER PRICE — one coaching session. Change this one line when finalized.
+// Coaching rate: $150/hr, billed by the minute (Quincy, 2026-12-21).
 const SESSION_PRICE = 150
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -204,7 +204,7 @@ export default function ValueCalculator() {
             </p>
             {paybackHours > 0 && (
               <p className="text-sm text-ink-3 mt-2.5">
-                At your target rate, a session would be covered by about <span className="text-ink font-medium">{paybackHours} hours</span> at the table.
+                At your target rate, an hour of coaching would be covered by about <span className="text-ink font-medium">{paybackHours} hours</span> at the table.
               </p>
             )}
           </div>
