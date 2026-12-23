@@ -22,9 +22,10 @@ const packages = [
   {
     id: 'bundle',
     name: 'Coaching Bundle',
-    price: 'TBD',
-    per: 'package',
-    description: 'Structured multi-session engagement with a full roadmap and accountability.',
+    price: '$125',
+    per: 'per hour · $1,250 for 10 hours',
+    badge: 'Save $250',
+    description: '10 hours of coaching, split into sessions however you like, with a full roadmap and accountability.',
     features: ['Everything in Hourly', 'Personalized improvement roadmap', 'Study assignments between sessions', 'Direct message access', 'Progress tracking'],
     cta: 'Apply for Bundle',
     href: 'https://calendly.com/purepoker',
@@ -122,7 +123,7 @@ const FAQ = [
   { q: 'What stakes do you coach?', a: 'All stakes up to $10/$20.' },
   { q: 'Online or live?', a: 'Both. I coach online and live players.' },
   { q: 'How do sessions run?', a: 'Sessions are on Google Meet. Each one is recorded, and you get the recording, a transcript and notes from the session in your own folder.' },
-  { q: 'How much does it cost, and how long are sessions?', a: 'Session length is flexible. The rate is $150 an hour, billed by the minute, so you only pay for the time we use. A 40-minute session is $100, and 90 minutes is $225.' },
+  { q: 'How much does it cost, and how long are sessions?', a: 'Session length is flexible. The rate is $150 an hour, billed by the minute, so you only pay for the time we use. A 40-minute session is $100, and 90 minutes is $225. If you book 10 hours up front, the rate drops to $125 an hour, or $1,250 total, and you can split the hours however you like.' },
   { q: 'How does scheduling work?', a: 'Scheduling is flexible. Book a time that works for you through Calendly.' },
 ]
 
@@ -159,7 +160,7 @@ function PackageCard({ pkg }) {
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-teal/60 to-transparent" />
       )}
       {pkg.featured && (
-        <span className="chip self-start mb-4"><span className="dot bg-teal" />Most popular</span>
+        <span className="chip self-start mb-4"><span className="dot bg-teal" />{pkg.badge}</span>
       )}
 
       <div className="mb-5">
