@@ -9,7 +9,16 @@ import HandStrip from './fx/HandStrip'
 // own page (a modal), not on YouTube. The video is still hosted on YouTube (unlisted)
 // and plays through the privacy-enhanced embed. Empty youtubeId → "coming soon" card.
 
-function PlayerModal({ sample, label, onClose }) {
+// Where the player starts: over the thumbnail that was clicked, at its size.
+function fromThumb(r) {
+  if (!r) return { x: 0, y: 24, scale: 0.97 }
+  const vw = window.innerWidth, vh = window.innerHeight
+  const w = Math.min(1200, (vh - 250) * 16 / 9, vw - (vw >= 768 ? 64 : 32))
+  return { x: r.left + r.width / 2 - vw / 2, y: r.top + r.height / 2 - vh / 2, scale: Math.max(0.1, r.width / w) }
+}
+
+function PlayerModal({ sample, label, origin, onClose }) {
+  const start = fromThumb(origin)
   const frameRef = useRef(null)
   const { youtubeId, description, hand, length } = sample
 
@@ -38,7 +47,7 @@ function PlayerModal({ sample, label, onClose }) {
       <motion.div
         className="w-full"
         style={{ maxWidth: 'min(1200px, calc((100vh - 250px) * 16 / 9))' }}
-        initial={{ y: 24, scale: 0.97, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }} exit={{ y: 12, opacity: 0 }}
+        initial={{ ...start, opacity: 0.4 }} animate={{ x: 0, y: 0, scale: 1, opacity: 1 }} exit={{ ...start, opacity: 0 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         onClick={e => e.stopPropagation()}
       >
@@ -87,6 +96,7 @@ function PlayerModal({ sample, label, onClose }) {
 
 export default function VideoSample({ sample, index }) {
   const [open, setOpen] = useState(false)
+  const [origin, setOrigin] = useState(null)
   const { youtubeId, title, description, length, hand } = sample
   const label = title || `Sample review ${index + 1}`
 
@@ -104,7 +114,7 @@ export default function VideoSample({ sample, index }) {
             <span className="font-mono text-[11px] uppercase tracking-[0.14em]">Sample coming soon</span>
           </div>
         ) : (
-          <button onClick={() => setOpen(true)} className="group absolute inset-0 overflow-hidden" aria-label={`Watch ${label}`}>
+          <button onClick={e => { setOrigin(e.currentTarget.getBoundingClientRect()); setOpen(true) }} className="group absolute inset-0 overflow-hidden" aria-label={`Watch ${label}`}>
             <img
               src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
               alt=""
@@ -128,7 +138,7 @@ export default function VideoSample({ sample, index }) {
       </div>
 
       <AnimatePresence>
-        {open && <PlayerModal sample={sample} label={label} onClose={() => setOpen(false)} />}
+        {open && <PlayerModal sample={sample} label={label} origin={origin} onClose={() => setOpen(false)} />}
       </AnimatePresence>
     </div>
   )

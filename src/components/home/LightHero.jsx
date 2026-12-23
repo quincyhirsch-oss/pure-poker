@@ -143,7 +143,7 @@ function Quote({ q, i }) {
   return (
     <motion.div
       className="flex items-start gap-3 rounded-2xl border border-[#e4e2db] bg-white/90 p-5 shadow-[0_18px_40px_-28px_rgba(0,0,0,.25)] backdrop-blur-sm"
-      initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.45 + i * 0.12, ease }}
+      initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.16 + i * 0.07, ease }}
     >
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#141414] text-[11px] font-semibold text-white">{q.initial}</span>
       <div className="min-w-0">
@@ -215,26 +215,26 @@ export default function LightHero() {
         <div>
           <motion.h1
             className="text-[clamp(44px,5.2vw,88px)] font-semibold leading-[0.96] tracking-[-0.05em]"
-            initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease }}
           >
             Stop guessing.<br /><span style={{ color: GREEN }}>Start knowing why.</span>
           </motion.h1>
           <motion.p
             className="mt-6 max-w-lg text-[18px] min-[1600px]:max-w-[600px] min-[1600px]:text-[20px] leading-relaxed text-[#5b5b57]"
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.12, ease }}
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.05, ease }}
           >
             1-on-1 coaching and video hand reviews from a pro who went from $0.10/$0.25 to $50/$100 — and logged every session along the way.
           </motion.p>
           <motion.div
             className="mt-8 flex flex-wrap gap-3"
-            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.22, ease }}
+            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.1, ease }}
           >
             <a href={CONSULT} target="_blank" rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#141414] px-6 py-3.5 text-[15px] font-medium text-white transition-transform hover:-translate-y-0.5">
+              className="group inline-flex items-center gap-2 rounded-full bg-[#141414] px-6 py-3.5 text-[15px] font-medium text-white press hover:bg-black">
               Book a free consult <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
             </a>
             <Link to="/reviews#samples"
-              className="inline-flex items-center gap-2 rounded-full border border-[#d8d6cf] bg-white px-6 py-3.5 text-[15px] font-medium transition-colors hover:border-[#141414]/40">
+              className="inline-flex items-center gap-2 rounded-full border border-[#d8d6cf] bg-white px-6 py-3.5 text-[15px] font-medium press hover:border-[#141414]/40">
               <Play size={13} fill="currentColor" /> Watch a hand review
             </Link>
           </motion.div>
@@ -246,7 +246,7 @@ export default function LightHero() {
             Real students. Individual results vary. <Link to="/testimonials" className="underline underline-offset-2 hover:text-[#141414]">See their graphs</Link>
           </p>
         </div>
-        <motion.div className="flex flex-col" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.15, ease }}>
+        <motion.div className="flex flex-col" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.08, ease }}>
           <GraphCard />
         </motion.div>
       </div>

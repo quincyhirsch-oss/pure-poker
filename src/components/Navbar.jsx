@@ -82,7 +82,7 @@ export default function Navbar() {
         <div className="hidden md:block">
           <a
             href={CALENDLY} target="_blank" rel="noopener noreferrer"
-            className={light ? 'inline-flex items-center rounded-full bg-[#141414] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-black' : 'btn-primary !py-2'}
+            className={light ? 'press inline-flex items-center rounded-full border border-[#141414]/25 px-5 py-2 text-sm font-medium text-[#141414] hover:border-[#141414]/60 hover:bg-white' : 'btn-primary !py-2'}
           >
             Book coaching
           </a>
@@ -113,7 +113,7 @@ export default function Navbar() {
                 </Link>
               ))}
               <a href={CALENDLY} target="_blank" rel="noopener noreferrer"
-                className={light ? 'mt-2 inline-flex justify-center rounded-full bg-[#141414] px-5 py-3 text-sm font-medium text-white' : 'btn-primary mt-2'}>
+                className={light ? 'press mt-2 inline-flex justify-center rounded-full border border-[#141414]/25 bg-white px-5 py-3 text-sm font-medium text-[#141414]' : 'btn-primary mt-2'}>
                 Book coaching
               </a>
             </div>
