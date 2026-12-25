@@ -4,6 +4,7 @@ import { ArrowRight, Play } from 'lucide-react'
 import { quincyGraphData } from '../../data/graphData'
 import { CALENDLY, CONSULT } from '../Navbar'
 import RollingNumber from '../fx/RollingNumber'
+import Grain from '../fx/Grain'
 
 // Home hero, "style A · light" (picked 2026-12-20): off-white, green accent,
 // text column and graph card the same width and height, real student quotes.
@@ -208,10 +209,16 @@ export function LightHeroBlended() {
 }
 
 // Home hero — graph in a card on the right, quotes under the buttons (Quincy re-picked this 2026-12-21).
+// Grainy green background picked 2026-12-24; it fades out toward the next section.
+const fadeOut = 'linear-gradient(180deg, black 72%, transparent 100%)'
+const fadeOutPhone = 'linear-gradient(180deg, black 93%, transparent 100%)'
+
 export default function LightHero() {
   return (
     <section className="relative flex min-h-[100svh] items-center pb-16 pt-28 text-[#141414]">
-      <div className="wrap grid w-full items-stretch gap-10 lg:grid-cols-2 lg:gap-12">
+      <Grain gradient="glow" amount={0.45} className="hidden lg:block" style={{ WebkitMaskImage: fadeOut, maskImage: fadeOut }} />
+      <Grain gradient="glowPhone" amount={0.45} className="lg:hidden" style={{ WebkitMaskImage: fadeOutPhone, maskImage: fadeOutPhone }} />
+      <div className="wrap relative grid w-full items-stretch gap-10 lg:grid-cols-2 lg:gap-12">
         <div>
           <motion.h1
             className="text-[clamp(44px,5.2vw,88px)] font-semibold leading-[0.96] tracking-[-0.05em]"
@@ -238,11 +245,11 @@ export default function LightHero() {
               <Play size={13} fill="currentColor" /> Watch a hand review
             </Link>
           </motion.div>
-          <p className="mt-3.5 text-[13px] text-[#74746e]">Free 20–30 minute call about your game. No commitment.</p>
+          <p className="mt-3.5 text-[13px] text-[#4f4f4b]">Free 20–30 minute call about your game. No commitment.</p>
           <div className="mt-8 grid gap-3">
             {QUOTES.map((q, i) => <Quote key={q.initial} q={q} i={i} />)}
           </div>
-          <p className="mt-3 text-[11px] text-[#a8a8a2]">
+          <p className="mt-3 text-[12px] text-[#4f4f4b]">
             Real students. Individual results vary. <Link to="/testimonials" className="underline underline-offset-2 hover:text-[#141414]">See their graphs</Link>
           </p>
         </div>
